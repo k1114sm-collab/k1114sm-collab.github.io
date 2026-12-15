@@ -59,3 +59,13 @@
     header {
       background-color: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--border-soft);
+
+  // PC에서는 전화 링크 클릭 시 창이 뜨지 않게 막고, 모바일(768px 이하)에서는 바로 전화 연결
+    document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const isMobileView = window.innerWidth <= 768 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+        if (!isMobileView) {
+          e.preventDefault();
+        }
+      });
+    });
