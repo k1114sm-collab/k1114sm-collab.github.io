@@ -34,7 +34,7 @@
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -44,29 +44,37 @@
     .logo-box {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       text-decoration: none;
     }
-    .logo-box img {
+    .leaf-mark {
+      width: 44px;
       height: 44px;
-      width: auto;
-      object-fit: contain;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .logo-text {
+    .leaf-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .brand-title-wrap {
       display: flex;
       flex-direction: column;
+      line-height: 1.1;
     }
-    .logo-text .ko {
+    .brand-ko {
       font-size: 22px;
       font-weight: 800;
       color: var(--primary);
-      letter-spacing: -0.5px;
-      line-height: 1.1;
+      letter-spacing: -0.4px;
     }
-    .logo-text .en {
-      font-size: 11px;
-      font-weight: 600;
+    .brand-en {
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--gold);
       letter-spacing: 2.2px;
       margin-top: 2px;
@@ -549,21 +557,33 @@
 </head>
 <body>
 
-  <!-- 상단 헤더 (로고 + 6개 메뉴) -->
+  <!-- 상단 헤더 (그린휴로고_2.png 골드 이파리 심볼 앞 배치 + 그린휴상조 + 6개 메뉴) -->
   <header>
     <div class="header-inner">
       <a class="logo-box" onclick="showPage('main')">
-        <!-- GitHub에 그린휴로고.png 파일을 올리면 자동 표시, 없으면 기본 아이콘 표시 -->
-        <img src="그린휴로고.png" alt="그린휴상조 로고" onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='block';" />
-        <svg id="fallback-logo" style="display:none;" width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M47 68C32 66 23 53 25 35C39 36 48 45 48 62" fill="#B4924C"/>
-          <path d="M51 74C51 50 61 34 80 28C83 49 71 66 52 70" fill="#B4924C"/>
-          <path d="M21 63C27 81 42 89 56 88C70 87 81 77 85 63C78 75 68 82 55 83C41 84 29 76 21 63Z" fill="#B4924C"/>
-        </svg>
-        <div class="logo-text">
-          <span class="ko">그린휴상조</span>
-          <span class="en">GREEN HUE</span>
-        </div>
+        <span class="leaf-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldLeafGrad" x1="20" y1="20" x2="85" y2="88" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#d4b36a" />
+                <stop offset="55%" stop-color="#b4924c" />
+                <stop offset="100%" stop-color="#8d6e30" />
+              </linearGradient>
+            </defs>
+            <!-- 왼쪽 작은 잎 -->
+            <path d="M46 66C31 64 22 51 24 33C38 34 47 43 47 61" fill="url(#goldLeafGrad)" />
+            <path d="M27 38C34 44 40 52 45 62" stroke="#f8f6f1" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+            <!-- 오른쪽 큰 잎 -->
+            <path d="M51 73C51 48 61 32 80 26C83 48 71 65 52 69" fill="url(#goldLeafGrad)" />
+            <path d="M76 32C67 42 59 54 53 67" stroke="#f8f6f1" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
+            <!-- 아래 초승달 곡선 -->
+            <path d="M20 62C26 81 42 89 56 88C71 87 82 77 86 62C79 75 68 82 55 83C41 84 28 76 20 62Z" fill="url(#goldLeafGrad)" />
+          </svg>
+        </span>
+        <span class="brand-title-wrap">
+          <span class="brand-ko">그린휴상조</span>
+          <span class="brand-en">GREEN HUE</span>
+        </span>
       </a>
 
       <nav>
@@ -607,9 +627,9 @@
           </div>
           <form class="quick-form" action="https://formspree.io/f/xaejbwda" method="POST" onsubmit="submitQuickForm(event)">
             <h4>무료 비교견적 · 사전상담 신청</h4>
-            <input type="text" id="q-name" name="성함" placeholder="성함" required />
-            <input type="tel" id="q-phone" name="연락처" placeholder="연락처 (예: 010-0000-0000)" required />
-            <select id="q-type" name="상담유형">
+            <input type="text" id="q-name" name="name" placeholder="성함" required />
+            <input type="tel" id="q-phone" name="phone" placeholder="연락처 (예: 010-0000-0000)" required />
+            <select id="q-type" name="inquiry_type">
               <option value="비교견적/위약금 상담">기존 상조 비교견적 · 위약금 상담</option>
               <option value="무빈소 장례 상담">무빈소 장례 상담</option>
               <option value="납골당/해양장 상담">납골당 · 해양장 상담</option>
@@ -950,7 +970,6 @@
   </main>
 
   <script>
-    // 1. 상단 메뉴 화면 전환
     function showPage(pageId) {
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
@@ -964,7 +983,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 2. PC에서는 전화 링크 클릭 시 안내창 방지, 모바일에서만 전화 발신
     document.querySelectorAll('.js-phone-link').forEach(link => {
       link.addEventListener('click', function (e) {
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -974,7 +992,6 @@
       });
     });
 
-    // 3. 장례견적서 실시간 계산 로직
     let selectedPkgName = '무빈소형';
     let selectedPkgPrice = 1490000;
 
@@ -1036,7 +1053,6 @@
       goQuoteWithPkg('무빈소형');
     }
 
-    // 4. Formspree 이메일 연동 상담 폼 접수
     async function submitQuickForm(e) {
       e.preventDefault();
       const form = e.target;
