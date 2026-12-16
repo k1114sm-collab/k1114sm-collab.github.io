@@ -3,26 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="그린휴 셀프견적서와 24시간 후불제 상조 안내. 빈소·무빈소 장례 견적, 상조상품, 납골당·해양장 정보 제공" />
+  <meta name="description" content="24시간 후불제 상조 그린휴상조. 견적 계산, 상조상품, 납골당·해양장 안내" />
   <meta name="naver-site-verification" content="7edd93aa9e1100501a532644eb79c14968d78f1d" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="그린휴상조 | 그린휴 셀프견적서 및 후불제 상조" />
-  <meta property="og:description" content="빈소 장례와 무빈소 장례를 쉽게 비교하는 그린휴 셀프견적서, 24시간 무료 상담, 상조상품 및 납골당·해양장 안내" />
+  <meta property="og:title" content="그린휴상조 | 정직하고 따뜻한 후불제 상조" />
+  <meta property="og:description" content="24시간 긴급상담, 맞춤 견적 계산, 무빈소·실속형·표준형·프리미엄 상조상품 및 납골당·해양장 안내" />
   <meta property="og:url" content="https://k1114sm-collab.github.io/" />
-  <title>그린휴상조 | 그린휴 셀프견적서</title>
+  <title>그린휴상조 | 정직하고 따뜻한 후불제 상조</title>
   <style>
     :root {
-      --navy: #14283c;
-      --navy-soft: #e9eff5;
-      --crimson: #b8292f;
-      --crimson-soft: #fbecee;
-      --gold: #a67c2e;
-      --sage: #2e5a44;
-      --bg-page: #faf9f6;
-      --bg-card: #ffffff;
-      --border: #e3e0d8;
-      --text-main: #1e242b;
-      --text-sub: #5c6570;
+      --primary: #1c3a2b;
+      --primary-light: #2b543f;
+      --gold: #b4924c;
+      --bg-cream: #f8f6f1;
+      --bg-white: #ffffff;
+      --border: #dcd8ce;
+      --text: #222222;
+      --muted: #666666;
+      --accent-soft: #eef3ef;
     }
 
     * {
@@ -37,8 +35,8 @@
 
     body {
       font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      background-color: var(--bg-cream);
+      color: var(--text);
       line-height: 1.65;
     }
 
@@ -55,14 +53,14 @@
     }
 
     .top-bar {
-      background: var(--navy);
+      background: var(--primary);
       color: #ffffff;
       font-size: 0.9rem;
       padding: 8px 16px;
     }
 
     .top-bar-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -71,13 +69,13 @@
       gap: 8px;
     }
 
-    .tel-highlight {
-      color: #f3d79c;
+    .tel-link {
       font-weight: 700;
+      color: #f3dfad;
     }
 
     header {
-      background: var(--bg-card);
+      background: var(--bg-white);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -85,7 +83,7 @@
     }
 
     .header-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -98,9 +96,9 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.28rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--primary);
       letter-spacing: -0.02em;
     }
 
@@ -109,7 +107,7 @@
       height: 38px;
       object-fit: contain;
       border-radius: 8px;
-      background: #f2f5f3;
+      background: var(--accent-soft);
       padding: 3px;
     }
 
@@ -117,40 +115,44 @@
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--text);
     }
 
     nav a:hover {
-      color: var(--gold);
+      color: var(--primary-light);
     }
 
-    .header-call {
-      background: var(--navy);
+    .header-cta {
+      background: var(--primary);
       color: #ffffff;
       padding: 9px 16px;
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 700;
+      border: none;
+      cursor: pointer;
     }
 
-    .header-call:hover {
-      background: #203c58;
+    .header-cta:hover {
+      background: var(--primary-light);
     }
 
     .hero-wrap {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 24px auto 0;
       padding: 0 20px;
     }
 
-    .hero-banner {
-      background: linear-gradient(120deg, #16293d 0%, #243e58 58%, #345249 100%);
+    .hero-card {
+      position: relative;
+      background: linear-gradient(125deg, #173024 0%, #244a38 62%, #395c48 100%);
       color: #ffffff;
       border-radius: 18px;
-      padding: 40px 34px;
-      box-shadow: 0 10px 24px rgba(20, 40, 60, 0.1);
+      padding: 46px 36px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(28, 58, 43, 0.14);
     }
 
     .hero-slide {
@@ -162,243 +164,804 @@
       display: block;
     }
 
-    .hero-kicker {
+    .hero-badge {
       display: inline-block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #f3d79c;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f6e3b4;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
 
     .hero-slide h1 {
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
-      line-height: 1.3;
-      margin-bottom: 12px;
+      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+      line-height: 1.28;
+      margin-bottom: 14px;
       word-break: keep-all;
     }
 
     .hero-slide p {
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       word-break: keep-all;
     }
 
-    .hero-btns {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-    }
-
-    .btn-primary-gold {
-      background: var(--gold);
-      color: #ffffff;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-light-line {
-      background: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .pager-row {
-      margin-top: 24px;
-      display: flex;
-      gap: 8px;
       align-items: center;
     }
 
-    .pager-btn {
-      background: rgba(255, 255, 255, 0.15);
+    .btn-gold {
+      background: var(--gold);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 6px 13px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
       cursor: pointer;
+      font-size: 0.96rem;
     }
 
-    .pager-btn.active,
-    .pager-btn:hover {
-      background: #ffffff;
-      color: var(--navy);
-      border-color: #ffffff;
+    .btn-outline-light {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.96rem;
+    }
+
+    .slide-controls {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .slide-btn.active,
+    .slide-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
     }
 
     section {
-      max-width: 1160px;
-      margin: 52px auto;
+      max-width: 1180px;
+      margin: 44px auto;
       padding: 0 20px;
     }
 
-    .center-intro {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 28px;
-    }
-
-    .brand-eyebrow {
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .center-intro h2 {
-      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .center-intro p {
-      color: var(--text-sub);
-      font-size: 0.98rem;
-    }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      max-width: 980px;
-      margin: 0 auto 18px;
-    }
-
-    .choice-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 6px 20px rgba(20, 40, 60, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .choice-card:hover {
-      transform: translateY(-2px);
-      border-color: #c7c2b6;
-    }
-
-    .pill-navy {
-      display: inline-block;
-      background: var(--navy-soft);
-      color: var(--navy);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 14px;
-    }
-
-    .pill-crimson {
-      display: inline-block;
-      background: var(--crimson-soft);
-      color: var(--crimson);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 14px;
-    }
-
-    .choice-card h3 {
-      font-size: 1.35rem;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-
-    .choice-card p {
-      color: var(--text-sub);
-      font-size: 0.95rem;
+    .section-head {
       margin-bottom: 22px;
     }
 
-    .btn-navy {
-      width: 100%;
-      background: var(--navy);
-      color: #ffffff;
-      border: none;
-      padding: 13px 18px;
-      border-radius: 10px;
-      font-size: 0.98rem;
+    .section-tag {
+      color: var(--primary-light);
       font-weight: 700;
-      cursor: pointer;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 4px;
     }
 
-    .btn-navy:hover {
-      background: #1f3d5b;
+    .section-title {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 6px;
     }
 
-    .btn-crimson {
-      width: 100%;
-      background: var(--crimson);
-      color: #ffffff;
-      border: none;
-      padding: 13px 18px;
-      border-radius: 10px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
     }
 
-    .btn-crimson:hover {
-      background: #9e2126;
-    }
-
-    .helper-call-line {
-      text-align: center;
-      font-size: 0.94rem;
-      color: var(--text-sub);
-      margin-top: 10px;
-    }
-
-    .helper-call-line a {
-      color: var(--navy);
-      font-weight: 800;
-      border-bottom: 1px solid var(--navy);
-    }
-
-    .two-col {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
-      margin-top: 26px;
     }
 
-    .card-box {
-      background: var(--bg-card);
+    .panel {
+      background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 26px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
     }
 
-    .card-box h3 {
-      font-size: 1.24rem;
-      color: var(--navy);
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #efede6;
-    }
-
-    .field {
+    .panel h3 {
+      font-size: 1.22rem;
+      color: var(--primary);
       margin-bottom: 14px;
     }
 
-    .field label {
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fcfcfb;
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .checkbox-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      min-height: 22px;
+    }
+
+    .estimate-box {
+      background: var(--accent-soft);
+      border: 1px solid #c9d8cd;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .estimate-total {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .estimate-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .product-card ul {
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .product-card li {
+      padding: 4px 0;
+      border-bottom: 1px dashed #ece9e1;
+    }
+
+    .select-plan-btn {
+      width: 100%;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .select-plan-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .upload-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .preview-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #faf9f6;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .site-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .site-photo {
+      width: 100%;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .site-photo.columbarium {
+      background: linear-gradient(135deg, #2b4c3b, #4c735e);
+    }
+
+    .site-photo.sea {
+      background: linear-gradient(135deg, #1f465e, #3f7696);
+    }
+
+    .site-body {
+      padding: 20px 22px;
+    }
+
+    .site-body h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .site-body p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #182720;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 32px 20px;
+      margin-top: 56px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-2,
+      .site-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        gap: 10px;
+        font-size: 0.86rem;
+      }
+      .hero-card {
+        padding: 32px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>24시간 전국 긴급 의전 출동 및 무료 상담</span>
+      <span>
+        대표번호 <a href="tel:15518741" class="tel-link" data-tel="15518741">1551-8741</a>
+        &nbsp;|&nbsp;
+        긴급직통 <a href="tel:01052468741" class="tel-link" data-tel="01052468741">010-5246-8741</a>
+      </span>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#top" class="brand" id="top">
+        <img src="그린휴로고.png" alt="그린휴상조 로고" onerror="this.style.display='none'" />
+        <span>그린휴상조</span>
+      </a>
+
+      <nav aria-label="주요 메뉴">
+        <a href="#products">상조상품</a>
+        <a href="#estimate-section">견적계산·상담</a>
+        <a href="#photo-upload">영정사진 안내</a>
+        <a href="#burial-sites">납골당·해양장</a>
+      </nav>
+
+      <a href="tel:01052468741" class="header-cta" data-tel="01052468741">24시 전화상담</a>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <div class="hero-card">
+      <div class="hero-slide active" id="slide-1">
+        <span class="hero-badge">1 / 2 · 24시간 후불제 상조</span>
+        <h1>갑작스러운 이별의 순간,<br />그린휴상조가 끝까지 함께합니다.</h1>
+        <p>불필요한 추가 비용 없이 투명한 후불제로 운영하며, 전문 의전지도사가 전국 어디든 신속하게 찾아뵙습니다.</p>
+        <div class="hero-actions">
+          <a href="#estimate-section" class="btn-gold">맞춤 견적 계산하기</a>
+          <a href="tel:01052468741" class="btn-outline-light" data-tel="01052468741">긴급전화 010-5246-8741</a>
+        </div>
+      </div>
+
+      <div class="hero-slide" id="slide-2">
+        <span class="hero-badge">2 / 2 · 무빈소부터 프리미엄까지</span>
+        <h1>가족의 상황에 맞춘 합리적 구성,<br />납골당·해양장 연계까지 한 번에</h1>
+        <p>무빈소·실속형·표준형·프리미엄 의전은 물론 장지 상담까지 정성과 품격을 담아 안내해 드립니다.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn-gold">상조상품 자세히 보기</a>
+          <a href="#burial-sites" class="btn-outline-light">납골당·해양장 안내</a>
+        </div>
+      </div>
+
+      <div class="slide-controls" role="group" aria-label="배너 페이지 전환">
+        <button type="button" class="slide-btn active" id="btn-slide-1" onclick="showSlide(1)">1페이지</button>
+        <button type="button" class="slide-btn" id="btn-slide-2" onclick="showSlide(2)">2페이지</button>
+        <button type="button" class="slide-btn" onclick="nextSlide()">다음 배너 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="estimate-section">
+    <div class="section-head">
+      <span class="section-tag">QUICK ESTIMATE &amp; CONSULTATION</span>
+      <h2 class="section-title">무료 상담 신청 및 간편 견적 계산</h2>
+      <p class="section-desc">원하시는 상품과 선택 항목을 고르시면 예상 견적을 확인하고 상담 문의를 바로 접수할 수 있습니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>24시간 무료 상담 신청</h3>
+        <form id="consultForm" action="https://formspree.io/f/xaejbwda" method="POST">
+          <div class="form-group">
+            <label for="clientName">성함 *</label>
+            <input type="text" id="clientName" name="name" placeholder="홍길동" required />
+          </div>
+
+          <div class="form-group">
+            <label for="clientPhone">연락처 *</label>
+            <input type="tel" id="clientPhone" name="phone" placeholder="010-0000-0000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="clientPlan">관심 상품</label>
+            <select id="clientPlan" name="plan">
+              <option value="무빈소형 (1,290,000원)">무빈소형 (1,290,000원)</option>
+              <option value="실속형 (2,490,000원)">실속형 (2,490,000원)</option>
+              <option value="표준형 (3,990,000원)" selected>표준형 (3,990,000원)</option>
+              <option value="프리미엄형 (5,490,000원)">프리미엄형 (5,490,000원)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="clientMemo">문의 내용 (선택)</label>
+            <textarea id="clientMemo" name="message" rows="3" placeholder="지역, 예상 인원, 납골당·해양장 문의 등을 적어주세요."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">무료 상담 접수하기</button>
+          <div class="status-msg" id="formStatus" role="status"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>맞춤 의전 견적 계산기</h3>
+        <div class="form-group">
+          <label for="calcBase">기본 상조 상품 선택</label>
+          <select id="calcBase" onchange="calculateEstimate()">
+            <option value="1290000">무빈소형 — 1,290,000원</option>
+            <option value="2490000">실속형 — 2,490,000원</option>
+            <option value="3990000" selected>표준형 — 3,990,000원</option>
+            <option value="5490000">프리미엄형 — 5,490,000원</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="calcDays">장례 진행 일수</label>
+          <select id="calcDays" onchange="calculateEstimate()">
+            <option value="0">무빈소 / 당일 진행 (+0원)</option>
+            <option value="0" selected>3일장 기본 (+0원)</option>
+            <option value="450000">4일장 연장 (+450,000원)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>추가 선택 항목</label>
+          <div class="checkbox-row">
+            <label>
+              <input type="checkbox" class="calc-opt" value="350000" onchange="calculateEstimate()" />
+              의전도우미 추가 (+350,000원)
+            </label>
+            <label>
+              <input type="checkbox" class="calc-opt" value="250000" onchange="calculateEstimate()" />
+              헌화 꽃바구니 추가 (+250,000원)
+            </label>
+            <label>
+              <input type="checkbox" class="calc-opt" value="500000" onchange="calculateEstimate()" />
+              봉안함·장지 연계 상담 (+500,000원)
+            </label>
+          </div>
+        </div>
+
+        <div class="estimate-box">
+          <div>예상 의전 견적 합계</div>
+          <div class="estimate-total" id="estimateTotal">3,990,000원</div>
+          <p class="estimate-note">빈소 대관료·식대·장지 비용은 이용 시설 및 문상객 수에 따라 별도 정산될 수 있습니다.</p>
+          <button type="button" class="submit-btn" onclick="applyEstimateToForm()">이 견적으로 상담 신청에 반영</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="section-head">
+      <span class="section-tag">FUNERAL PLANS</span>
+      <h2 class="section-title">그린휴상조 상품 안내</h2>
+      <p class="section-desc">무빈소형부터 프리미엄형까지 가족의 뜻과 규모에 맞게 선택하실 수 있습니다.</p>
+    </div>
+
+    <div class="product-grid">
+      <article class="product-card">
+        <div>
+          <span class="product-tag">간소·신속</span>
+          <h3>무빈소형</h3>
+          <div class="product-price">1,290,000원</div>
+          <ul>
+            <li>• 24시간 긴급 출동 및 행정 절차 안내</li>
+            <li>• 입관 및 화장·봉안 연계 지원</li>
+            <li>• 필수 의전용품 기본 제공</li>
+          </ul>
+        </div>
+        <button type="button" class="select-plan-btn" onclick="selectPlan('무빈소형 (1,290,000원)', 1290000)">무빈소형 선택</button>
+      </article>
+
+      <article class="product-card">
+        <div>
+          <span class="product-tag">가족 중심</span>
+          <h3>실속형</h3>
+          <div class="product-price">2,490,000원</div>
+          <ul>
+            <li>• 전문 장례지도사 1명 배정</li>
+            <li>• 리무진 및 버스 기본 지원</li>
+            <li>• 상복·수의·입관용품 실속 구성</li>
+          </ul>
+        </div>
+        <button type="button" class="select-plan-btn" onclick="selectPlan('실속형 (2,490,000원)', 2490000)">실속형 선택</button>
+      </article>
+
+      <article class="product-card">
+        <div>
+          <span class="product-tag">가장 많은 선택</span>
+          <h3>표준형</h3>
+          <div class="product-price">3,990,000원</div>
+          <ul>
+            <li>• 장례지도사 및 의전도우미 지원</li>
+            <li>• 고급 수의·관 및 제단 꽃장식</li>
+            <li>• 고인 이송 및 운구 차량 지원</li>
+          </ul>
+        </div>
+        <button type="button" class="select-plan-btn" onclick="selectPlan('표준형 (3,990,000원)', 3990000)">표준형 선택</button>
+      </article>
+
+      <article class="product-card">
+        <div>
+          <span class="product-tag">격조 높은 의전</span>
+          <h3>프리미엄형</h3>
+          <div class="product-price">5,490,000원</div>
+          <ul>
+            <li>• 전담 의전팀 및 1:1 밀착 케어</li>
+            <li>• 프리미엄 수의·특수 관 및 풍성한 꽃장식</li>
+            <li>• 조문객 응대 및 장지 동행 지원</li>
+          </ul>
+        </div>
+        <button type="button" class="select-plan-btn" onclick="selectPlan('프리미엄형 (5,490,000원)', 5490000)">프리미엄형 선택</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="photo-upload">
+    <div class="section-head">
+      <span class="section-tag">PHOTO PREVIEW</span>
+      <h2 class="section-title">영정사진·참고사진 미리보기</h2>
+      <p class="section-desc">선택한 사진은 브라우저 화면에서만 미리 보기로 확인되며, 정식 접수 시 상담원과 함께 확인합니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="form-group">
+        <label for="photoInput">사진 파일 선택 (JPG, PNG, WEBP)</label>
+        <input type="file" id="photoInput" accept="image/*" multiple onchange="previewPhotos(this.files)" />
+      </div>
+      <div class="upload-preview-grid" id="photoPreviewGrid"></div>
+    </div>
+  </section>
+
+  <section id="burial-sites">
+    <div class="section-head">
+      <span class="section-tag">MEMORIAL &amp; SEA BURIAL</span>
+      <h2 class="section-title">납골당 및 해양장 안내</h2>
+      <p class="section-desc">모시기 편한 봉안시설과 자연으로 돌아가는 해양장 절차를 차분히 안내해 드립니다.</p>
+    </div>
+
+    <div class="site-grid">
+      <article class="site-card">
+        <div class="site-photo columbarium">납골당(봉안당) 시설 안내</div>
+        <div class="site-body">
+          <h3>납골당(봉안당)</h3>
+          <p>사계절 쾌적한 실내 환경에서 가족 단위 안치가 가능하며, 수도권 및 주요 권역 봉안시설 위치·분양·안치 절차를 비교해 안내해 드립니다.</p>
+        </div>
+      </article>
+
+      <article class="site-card">
+        <div class="site-photo sea">해양장 의전 안내</div>
+        <div class="site-body">
+          <h3>해양장</h3>
+          <p>허가된 해상 구역에서 헌화와 추모 절차를 거쳐 정중히 모시는 자연장 방식으로, 승선 인원·기상 조건·추모 절차까지 세심하게 도와드립니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>그린휴상조</strong><br />
+        24시간 긴급상담: 1551-8741 / 010-5246-8741
+      </div>
+      <div>
+        후불제 상조 · 의전 상담 · 납골당 및 해양장 안내<br />
+        © <span id="yearNow">2026</span> 그린휴상조. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    function showSlide(num) {
+      currentSlide = num;
+      document.querySelectorAll('.hero-slide').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === num);
+      });
+      document.getElementById('btn-slide-1')?.classList.toggle('active', num === 1);
+      document.getElementById('btn-slide-2')?.classList.toggle('active', num === 2);
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide === 1 ? 2 : 1);
+    }
+
+    function isMobileDevice() {
+      return /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    }
+
+    document.querySelectorAll('a[data-tel]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const number = link.getAttribute('data-tel');
+        if (isMobileDevice()) {
+          window.location.href = `tel:${number}`;
+        } else {
+          e.preventDefault();
+          const telTarget = document.getElementById('estimate-section');
+          if (telTarget) {
+            telTarget.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    function formatWon(amount) {
+      return Number(amount || 0).toLocaleString('ko-KR') + '원';
+    }
+
+    function calculateEstimate() {
+      const base = Number(document.getElementById('calcBase')?.value || 0);
+      const days = Number(document.getElementById('calcDays')?.value || 0);
+      let opts = 0;
+      document.querySelectorAll('.calc-opt:checked').forEach((cb) => {
+        opts += Number(cb.value || 0);
+      });
+      const total = base + days + opts;
+      const totalEl = document.getElementById('estimateTotal');
+      if (totalEl) totalEl.textContent = formatWon(total);
+      return total;
+    }
+
+    function selectPlan(labelText, basePrice) {
+      const calcBase = document.getElementById('calcBase');
+      const clientPlan = document.getElementById('clientPlan');
+      if (calcBase) calcBase.value = String(basePrice);
+      if (clientPlan) clientPlan.value = labelText;
+      calculateEstimate();
+      document.getElementById('estimate-section')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function applyEstimateToForm() {
+      const totalText = document.getElementById('estimateTotal')?.textContent || '';
+      const baseSelect = document.getElementById('calcBase');
+      const selectedName = baseSelect ? baseSelect.options[baseSelect.selectedIndex].text : '';
+      const clientPlan = document.getElementById('clientPlan');
+      const memo = document.getElementById('clientMemo');
+      if (clientPlan && baseSelect) {
+        const matched = Array.from(clientPlan.options).find((o) =>
+          o.value.startsWith(selectedName.split(' — ')[0])
+        );
+        if (matched) clientPlan.value = matched.value;
+      }
+      if (memo) {
+        const summaryLine = `[예상 견적: ${totalText} / ${selectedName}]`;
+        if (!memo.value.includes('[예상 견적:')) {
+          memo.value = memo.value ? `${summaryLine}\n${memo.value}` : summaryLine;
+        }
+      }
+      document.getElementById('clientName')?.focus();
+    }
+
+    function previewPhotos(fileList) {
+      const grid = document.getElementById('photoPreviewGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      Array.from(fileList || []).forEach((file) => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const item = document.createElement('div');
+          item.className = 'preview-item';
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          img.alt = file.name;
+          const cap = document.createElement('div');
+          cap.textContent = file.name;
+          item.appendChild(img);
+          item.appendChild(cap);
+          grid.appendChild(item);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const consultForm = document.getElementById('consultForm');
+    if (consultForm) {
+      consultForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById('formStatus');
+        if (statusEl) statusEl.textContent = '상담 신청을 전송 중입니다...';
+
+        try {
+          const response = await fetch(consultForm.action, {
+            method: 'POST',
+            body: new FormData(consultForm),
+            headers: { Accept: 'application/json' }
+          });
+          if (response.ok) {
+            consultForm.reset();
+            calculateEstimate();
+            if (statusEl) statusEl.textContent = '상담 신청이 완료되었습니다. 곧 연락드리겠습니다.';
+          } else {
+            if (statusEl) statusEl.textContent = '전송 중 문제가 발생했습니다. 전화(010-5246-8741)로도 바로 연결됩니다.';
+          }
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '네트워크 상태를 확인해 주세요. 긴급 시 010-5246-8741로 전화해 주세요.';
+        }
+      });
+    }
+
+    document.getElementById('yearNow').textContent = String(new Date().getFullYear());
+    calculateEstimate();
+  </script>
+</body>
+</html>
