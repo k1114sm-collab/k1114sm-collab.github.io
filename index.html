@@ -19,4 +19,350 @@
   <link rel="icon" type="image/png" href="https://k1114sm-collab.github.io/그린휴로고.png" />
 
   <!-- 오픈그래프 (카카오톡/네이버/SNS 공유 시 미리보기) -->
-  <meta property="og:type" content
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="그린휴상조" />
+  <meta property="og:title" content="그린휴상조 | 투명하고 정직한 맞춤 상조 서비스" />
+  <meta property="og:description" content="가입되어 있는 상조도 무료 비교견적! 1분 맞춤 셀프견적서 및 24시간 실시간 전화 상담." />
+  <meta property="og:url" content="https://k1114sm-collab.github.io/" />
+  <meta property="og:image" content="https://k1114sm-collab.github.io/main-hero.jpg" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* 스크롤 완전 제거 */
+      background-color: #f7f3eb;
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    }
+
+    /* 전체 화면을 채우는 메인 컨테이너 */
+    .hero-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 원본 이미지 비율을 유지하며 중앙 정렬 */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      max-width: 177.78vh; /* 16:9 비율 기준 화면 안에 딱 맞게 */
+      aspect-ratio: 16 / 9;
+      background: url('main-hero.jpg') no-repeat center center / contain;
+    }
+
+    /* 투명 클릭·입력 영역 공통 */
+    .overlay {
+      position: absolute;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* 상단 네비게이션 메뉴 클릭 영역 (필요 시 링크 연결) */
+    .nav-about { top: 4%; left: 39%; width: 6%; height: 6%; }
+    .nav-products { top: 4%; left: 46%; width: 6%; height: 6%; }
+    .nav-estimate { top: 4%; left: 53%; width: 6.5%; height: 6%; }
+    .nav-mubinso { top: 4%; left: 60.5%; width: 6.5%; height: 6%; }
+    .nav-grave { top: 4%; left: 68%; width: 7.5%; height: 6%; }
+    .nav-columbarium { top: 4%; left: 76.5%; width: 5%; height: 6%; }
+    .nav-sea { top: 4%; left: 82.5%; width: 5%; height: 6%; }
+
+    /* 1. 왼쪽 카드: 셀프견적 신청하기 버튼 */
+    .btn-self-estimate {
+      bottom: 8%;
+      left: 10%;
+      width: 24%;
+      height: 7.5%;
+    }
+
+    /* 2. 가운데 카드: 간편 연락처 입력 Formspree 연동 */
+    .input-phone {
+      position: absolute;
+      bottom: 24%;
+      left: 39.5%;
+      width: 21%;
+      height: 5.5%;
+      background: transparent;
+      border: none;
+      padding: 0 12px 0 32px;
+      font-size: clamp(11px, 1.05vw, 16px);
+      color: #333;
+      outline: none;
+    }
+
+    .input-phone::placeholder {
+      color: transparent; /* 원본 이미지의 텍스트가 보이도록 투명 처리 */
+    }
+
+    .check-privacy {
+      position: absolute;
+      bottom: 18.5%;
+      left: 39.5%;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #e67e22;
+      opacity: 0.9;
+    }
+
+    .btn-consult-submit {
+      bottom: 8%;
+      left: 38%;
+      width: 24%;
+      height: 7.5%;
+    }
+
+    /* 3. 오른쪽 카드: 24시간 전화 상담 연결하기 버튼 */
+    .btn-call {
+      bottom: 8%;
+      left: 66%;
+      width: 24%;
+      height: 7.5%;
+    }
+
+    /* 셀프견적 모달창 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .modal-box h2 {
+      font-size: 20px;
+      color: #2f3e2e;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #f39c12, #e67e22);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* 알림 토스트 */
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2f3e2e;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      z-index: 2000;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="hero-wrapper">
+    <div class="hero-stage" role="img" aria-label="그린휴상조 메인 화면">
+      <!-- 상단 메뉴 클릭 영역 -->
+      <a href="tel:1551-8741" class="overlay nav-about" aria-label="회사소개 전화 문의"></a>
+      <button type="button" class="overlay nav-products" onclick="openModal()" aria-label="상조상품"></button>
+      <button type="button" class="overlay nav-estimate" onclick="openModal()" aria-label="예상견적서"></button>
+      <button type="button" class="overlay nav-mubinso" onclick="openModal()" aria-label="무빈소신청"></button>
+      <button type="button" class="overlay nav-grave" onclick="openModal()" aria-label="개장 이장절차"></button>
+      <button type="button" class="overlay nav-columbarium" onclick="openModal()" aria-label="납골당"></button>
+      <button type="button" class="overlay nav-sea" onclick="openModal()" aria-label="해양장"></button>
+
+      <!-- 왼쪽 카드: 1분 맞춤 셀프견적서 신청 버튼 -->
+      <button type="button" class="overlay btn-self-estimate" onclick="openModal()" aria-label="셀프견적 신청하기"></button>
+
+      <!-- 가운데 카드: 간편 연락처 입력 (Formspree 연동) -->
+      <form id="quickForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="hidden" name="form_type" value="간편 연락처 상담 신청" />
+        <input
+          type="tel"
+          id="quickPhone"
+          name="phone"
+          class="input-phone"
+          placeholder="010-1234-5678"
+          aria-label="연락처 입력"
+          required
+        />
+        <input
+          type="checkbox"
+          id="quickPrivacy"
+          name="privacy_agree"
+          class="check-privacy"
+          aria-label="개인정보 수집 및 이용 동의"
+          required
+        />
+        <button type="submit" class="overlay btn-consult-submit" aria-label="상담 신청하기"></button>
+      </form>
+
+      <!-- 오른쪽 카드: 24시간 전화 상담 연결하기 -->
+      <a href="tel:1551-8741" class="overlay btn-call" aria-label="전화 상담 연결하기 1551-8741"></a>
+    </div>
+  </main>
+
+  <!-- 1분 맞춤 셀프견적서 모달 (Formspree 연동) -->
+  <div id="estimateModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="닫기">&times;</button>
+      <h2>1분 맞춤 셀프견적서 신청</h2>
+      <p>간단한 정보만 입력하시면 전문 상담원이 맞춤 비교견적을 안내해 드립니다.</p>
+
+      <form id="modalForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="hidden" name="form_type" value="1분 맞춤 셀프견적서 신청" />
+        <div class="form-group">
+          <label for="mName">성함</label>
+          <input type="text" id="mName" name="name" placeholder="예: 홍길동" required />
+        </div>
+        <div class="form-group">
+          <label for="mPhone">연락처</label>
+          <input type="tel" id="mPhone" name="phone" placeholder="예: 010-1234-5678" required />
+        </div>
+        <div class="form-group">
+          <label for="mType">관심 서비스</label>
+          <select id="mType" name="service_type">
+            <option value="기존 상조 비교견적">기존 상조 무료 비교견적</option>
+            <option value="후불제 상조상품">그린휴 맞춤 상조상품</option>
+            <option value="무빈소 장례">무빈소 장례 신청</option>
+            <option value="개장/이장">개장·이장 절차 상담</option>
+            <option value="납골당/해양장">납골당·해양장 안내</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">무료 견적서 신청하기</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">신청이 완료되었습니다. 곧 연락드리겠습니다.</div>
+
+  <script>
+    // Formspree 엔드포인트 (YOUR_FORM_ID 부분만 실제 발급받은 ID로 교체하세요)
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
+    function openModal() {
+      document.getElementById('estimateModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('estimateModal').classList.remove('active');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    async function handleFormSubmit(event, formElement) {
+      event.preventDefault();
+      if (FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
+        showToast('Formspree ID(YOUR_FORM_ID)를 코드에 입력해주세요.');
+        return;
+      }
+      try {
+        const formData = new FormData(formElement);
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          formElement.reset();
+          closeModal();
+          showToast('상담 신청이 정상 접수되었습니다. 감사합니다!');
+        } else {
+          showToast('전송에 실패했습니다. 1551-8741로 문의해주세요.');
+        }
+      } catch (err) {
+        showToast('네트워크 오류가 발생했습니다. 1551-8741로 문의해주세요.');
+      }
+    }
+
+    document.getElementById('quickForm').addEventListener('submit', function(e) {
+      handleFormSubmit(e, this);
+    });
+
+    document.getElementById('modalForm').addEventListener('submit', function(e) {
+      handleFormSubmit(e, this);
+    });
+  </script>
+</body>
+</html>
