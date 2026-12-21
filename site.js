@@ -5,38 +5,43 @@
     nav.addEventListener('click',function(e){if(e.target.closest('a,button')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();}});
   }
-  var dlg=document.getElementById('nobinso-dlg');
+
   document.querySelectorAll('[data-open-nobinso]').forEach(function(b){
-    b.addEventListener('click',function(){
-      if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute('open','');}
-      dlg.querySelector('.x').focus();
-    });
+    b.addEventListener('click',function(){window.location.href='nobinso.html';});
   });
-  if(dlg){
-    dlg.querySelector('.x').addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open');});
-    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  /* 공통 가격표: 상품 선택과 예상견적서에 동일한 데이터를 표시합니다. */
+  var items=window.GREENHUE_ESTIMATE_ITEMS||[];
+  var fmt=function(n){return n.toLocaleString('ko-KR')+'원';};
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  function row(it){
+    return '<label class="est-row"><input type="'+(it.exclusive?'radio':'checkbox')+'" name="'+esc(it.exclusive||it.id)+'" data-id="'+esc(it.id)+'"><span class="nm">'+esc(it.name)+(it.note?'<small style="display:block;font-size:.82rem;color:#6b5843;font-weight:400">'+esc(it.note)+'</small>':'')+'</span><span class="pr">'+fmt(it.price)+'</span></label>';
   }
-  /* 예상견적서 */
+  function chosen(box){return Array.from(box.querySelectorAll('input[data-id]:checked')).map(function(c){return c.dataset.id;});}
+  function sum(box){var keys=chosen(box);return items.reduce(function(s,it){return s+(keys.indexOf(it.id)!==-1?it.price:0);},0);}
+  function groups(){var out=[];items.forEach(function(it){var g=out.find(function(x){return x.name===it.group;});if(!g){g={name:it.group,rows:[]};out.push(g);}g.rows.push(it);});return out;}
+  function clearBtn(g){return g.rows.some(function(it){return it.exclusive;})?'<button type="button" class="btn2 no-print" style="padding:6px 12px;min-height:36px;margin-top:8px" data-clear-group="urn">선택 해제</button>':'';}
+  function clearListener(box,calc){box.addEventListener('click',function(e){var clear=e.target.closest('[data-clear-group]');if(clear){box.querySelectorAll('input[type=radio]').forEach(function(x){if(x.name===clear.dataset.clearGroup)x.checked=false;});calc();}});}
+  var product=document.getElementById('product-list');
+  if(product){
+    product.innerHTML=groups().map(function(g){return '<article class="product-group"><h2>'+esc(g.name)+'</h2>'+g.rows.map(row).join('')+clearBtn(g)+'</article>';}).join('');
+    var link=document.getElementById('product-estimate');
+    function productCalc(){
+      document.getElementById('product-total').textContent=fmt(sum(product));
+      var q=new URLSearchParams();q.set('items',chosen(product).join(','));link.href='estimate.html?'+q.toString();
+    }
+    product.addEventListener('change',productCalc);clearListener(product,productCalc);productCalc();
+  }
   var box=document.getElementById('est-list');
-  if(box&&window.GREENHUE_ESTIMATE_ITEMS){
-    var items=window.GREENHUE_ESTIMATE_ITEMS,total=document.getElementById('est-total'),fmt=function(n){return n.toLocaleString('ko-KR')+'원';};
-    var last=null,html='';
-    items.forEach(function(it){
-      if(it.group!==last){html+='<p class="est-group">'+it.group+'</p>';last=it.group;}
-      html+='<label class="est-row"><input type="checkbox" data-id="'+it.id+'"><span class="nm">'+it.name+'</span><span class="pr">'+fmt(it.price)+'</span></label>';
-    });
-    box.innerHTML=html;
-    var calc=function(){
-      var s=0,names=[];
-      box.querySelectorAll('input:checked').forEach(function(c){
-        var it=items.filter(function(x){return x.id===c.dataset.id;})[0];s+=it.price;
-      });
-      total.textContent=fmt(s);
-    };
-    box.addEventListener('change',calc);
-    document.getElementById('est-reset').addEventListener('click',function(){box.querySelectorAll('input').forEach(function(c){c.checked=false;});calc();});
-    document.getElementById('est-print').addEventListener('click',function(){
-      var d=document.getElementById('est-date');d.textContent=new Date().toLocaleDateString('ko-KR');window.print();});
+  if(box){
+    box.innerHTML=groups().map(function(g){return '<p class="est-group">'+esc(g.name)+'</p>'+g.rows.map(row).join('')+clearBtn(g);}).join('');
+    var requested=(new URLSearchParams(window.location.search).get('items')||'').split(',');
+    box.querySelectorAll('input[data-id]').forEach(function(x){if(requested.indexOf(x.dataset.id)!==-1)x.checked=true;});
+    var total=document.getElementById('est-total');
+    function calc(){total.textContent=fmt(sum(box));}
+    box.addEventListener('change',calc);clearListener(box,calc);
+    document.getElementById('est-reset').addEventListener('click',function(){box.querySelectorAll('input').forEach(function(x){x.checked=false;});calc();});
+    var date=document.getElementById('est-date');date.textContent=new Date().toLocaleDateString('ko-KR');
+    document.getElementById('est-print').addEventListener('click',function(){date.textContent=new Date().toLocaleDateString('ko-KR');window.print();});
     calc();
   }
 })();
