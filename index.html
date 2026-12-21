@@ -1,50 +1,409 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>그린휴상조 | 투명하고 정직한 맞춤 상조·장지 안내</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="naver-site-verification" content="aefb788bd66ed00a06553aec4111782ea5ac816c">
+  <meta name="description" content="그린휴상조 장례 상담, 셀프 예상견적, 무빈소 장례 및 장지 안내">
+  <title>그린휴상조</title>
   <style>
     :root {
-      --primary: #1f5f46;
-      --primary-light: #e8f3ee;
-      --text-dark: #222222;
-      --text-gray: #5f6662;
-      --border: #dfe5e2;
-      --bg-light: #f7faf8;
-      --white: #ffffff;
+      color-scheme: light;
+      --green: #235642;
+      --dark: #18352b;
+      --line: #d7e1db;
+      --soft: #f2f6f2;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
-      color: var(--text-dark);
-      background: var(--white);
+      margin: 0;
+      color: var(--dark);
+      background: var(--soft);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
       line-height: 1.6;
     }
-    a { color: inherit; text-decoration: none; }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--white); border-bottom: 1px solid var(--border);
+    button, select, input { font: inherit; }
+    button, a, select, input { touch-action: manipulation; }
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid #9c612d;
+      outline-offset: 3px;
     }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+    .site-header { background: #fff; border-bottom: 1px solid var(--line); }
     .header-inner {
-      max-width: 1160px; margin: 0 auto; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      padding-block: 14px;
     }
-    .logo { font-size: 21px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-    .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--primary); display: inline-block; }
-    nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-    nav button, nav a {
-      background: none; border: none; font-size: 14px; font-weight: 600;
-      color: var(--text-dark); cursor: pointer; padding: 6px 4px;
+    .brand { color: var(--green); font-size: 1.35rem; font-weight: 800; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    nav a, nav button {
+      display: inline-block;
+      color: var(--dark);
+      background: none;
+      border: 0;
+      text-decoration: none;
+      padding: 6px 0;
+      cursor: pointer;
     }
-    nav button:hover, nav a:hover { color: var(--primary); }
-    .call-btn {
-      background: var(--primary); color: var(--white);
-      padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
-    }
+    nav a:hover, nav button:hover { text-decoration: underline; }
     .hero {
-      background: linear-gradient(135deg, #184937, #2c6f55);
-      color: var(--white); text-align: center; padding: 52px 20px;
+      display: grid;
+      align-items: center;
+      min-height: clamp(360px, 60vw, 580px);
+      color: #fff;
+      background: linear-gradient(90deg, rgba(14, 37, 26, .76), rgba(14, 37, 26, .20)),
+                  #315746 url("main-hero.jpg") center / cover no-repeat;
     }
-    .hero h1 { font-size: 30px; margin-bottom: 10px; }
-    .hero p { opacity: 0.92; max-width:
+    .hero h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.19; margin: 0 0 16px; }
+    .hero p { margin: 0; font-size: clamp(1rem, 2.4vw, 1.25rem); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-block: 24px; }
+    .card {
+      display: block;
+      padding: 20px;
+      background: #fff;
+      color: var(--dark);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .card:hover { border-color: var(--green); }
+    .card strong, .card span { display: block; }
+    .card strong { font-size: 1.15rem; margin-bottom: 4px; }
+    .card span { font-size: .92rem; }
+    footer { padding: 20px 0; border-top: 1px solid var(--line); }
+    footer a { color: var(--green); }
+    dialog {
+      width: min(720px, calc(100% - 24px));
+      max-height: 88vh;
+      max-height: 88dvh;
+      padding: clamp(16px, 4vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--dark);
+      background: #fff;
+      overflow: auto;
+    }
+    dialog::backdrop { background: rgba(12, 29, 21, .62); }
+    dialog h2 { margin: 0 0 8px; }
+    .dialog-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .button {
+      display: inline-block;
+      border: 1px solid var(--green);
+      border-radius: 7px;
+      background: var(--green);
+      color: #fff;
+      padding: 8px 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .button.secondary { background: #fff; color: var(--green); }
+    #no-hall { max-width: 300px; text-align: center; }
+    #no-hall p { margin: 14px 0; font-size: 2.3rem; font-weight: 800; cursor: pointer; }
+    .place-photo { width: 100%; height: auto; border-radius: 8px; }
+    fieldset { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+    legend { font-weight: 700; padding-inline: 5px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 6px 12px; flex-wrap: wrap; padding: 5px 0; }
+    .row input[type="number"] { width: 70px; }
+    select { max-width: 100%; }
+    .note { margin: 8px 0; font-size: .9rem; }
+    #quote-summary { margin-top: 18px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid var(--line); padding: 7px 3px; text-align: left; }
+    th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+    td:nth-child(2), th:nth-child(2) { text-align: center; white-space: nowrap; }
+    .total { font-size: 1.2rem; text-align: right; margin-block: 12px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    @media (max-width: 680px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; color: #000; }
+      body.print-quote > :not(#estimate) { display: none !important; }
+      body.print-quote #estimate {
+        position: static; display: block; width: auto; max-width: none;
+        max-height: none; margin: 0; padding: 0; border: 0; overflow: visible;
+      }
+      body.print-quote #estimate::backdrop { display: none; }
+      body.print-quote .no-print { display: none !important; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">그린휴상조</a>
+      <nav aria-label="주 메뉴">
+        <a href="products.html">상조상품</a>
+        <button type="button" data-open="estimate">예상견적서</button>
+        <button type="button" data-open="no-hall">무빈소 신청</button>
+        <a href="relocation.html">개장·이장절차</a>
+        <button type="button" data-open="columbarium">납골당</button>
+        <button type="button" data-open="sea-burial">해양장</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <h1 id="hero-heading">마지막 길에<br>그린휴상조가 함께합니다</h1>
+        <p>장례 준비부터 장지 상담까지 안내해 드립니다.</p>
+      </div>
+    </section>
+
+    <section class="wrap cards" aria-label="견적 및 상담">
+      <button class="card" type="button" data-open="estimate">
+        <strong>셀프견적 신청하기</strong>
+        <span>필요한 항목을 선택하고 예상 비용을 확인하세요.</span>
+      </button>
+      <button class="card" type="button" data-open="consultation">
+        <strong>상담 신청하기</strong>
+        <span>전화 상담 안내를 확인하세요.</span>
+      </button>
+      <a class="card" href="tel:15518741">
+        <strong>전화 상담 연결하기</strong>
+        <span>1551-8741</span>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">그린휴상조 · 전화 상담 <a href="tel:15518741">1551-8741</a></div>
+  </footer>
+
+  <dialog id="estimate" aria-labelledby="estimate-title">
+    <div class="dialog-top">
+      <h2 id="estimate-title">그린휴상조 예상견적서</h2>
+      <button class="button secondary no-print" type="button" data-close>닫기</button>
+    </div>
+
+    <form id="quote-form" class="no-print">
+      <p>필요한 항목을 선택해 주세요. 선택하지 않은 항목은 합계에 들어가지 않습니다.</p>
+      <div id="quote-options"></div>
+      <p class="note">꽃관은 사전 상담 시 무료입니다. 그 외의 경우는 상담으로 확인해 주세요.</p>
+      <p class="note">운구인력 등 제공 서비스와 장지·협력 장례식장 할인은 자동 계산하지 않습니다.</p>
+    </form>
+
+    <section id="quote-summary" aria-label="견적 내역">
+      <table>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">수량</th><th scope="col">금액</th></tr>
+        </thead>
+        <tbody id="quote-lines"></tbody>
+      </table>
+      <p class="total"><strong>예상 합계 <output id="quote-total" form="quote-form" aria-live="polite">0원</output></strong></p>
+      <p class="note">이 금액은 선택한 항목의 합계이며, 실제 비용은 상담 후 확인해 주세요.</p>
+    </section>
+
+    <div class="actions no-print">
+      <button class="button" type="button" id="print-quote" disabled>견적서 인쇄 · PDF 저장</button>
+      <button class="button secondary" type="reset" form="quote-form">선택 초기화</button>
+    </div>
+  </dialog>
+
+  <dialog id="no-hall" aria-label="무빈소 장례 견적">
+    <p><button type="button" data-close aria-label="무빈소 견적 89만원, 창 닫기"
+      style="font:inherit;color:inherit;background:none;border:0;cursor:pointer;">89만원</button></p>
+  </dialog>
+
+  <dialog id="consultation" aria-labelledby="consultation-title">
+    <div class="dialog-top">
+      <h2 id="consultation-title">그린휴상조 상담</h2>
+      <button class="button secondary" type="button" data-close>닫기</button>
+    </div>
+    <p>장례 상품, 예상 비용, 장지 관련 문의는 전화로 상담해 주세요.</p>
+    <a class="button" href="tel:15518741">1551-8741 전화 연결</a>
+  </dialog>
+
+  <dialog id="columbarium" aria-labelledby="columbarium-title">
+    <div class="dialog-top">
+      <h2 id="columbarium-title">납골당</h2>
+      <button class="button secondary" type="button" data-close>닫기</button>
+    </div>
+    <!-- 납골당 사진을 올린 뒤 아래 줄의 주석을 지우세요.
+    <img class="place-photo" src="columbarium.jpg" alt="납골당 내부">
+    -->
+    <p>납골당 사진과 상세 안내는 준비 중입니다.</p>
+    <!-- 위 문장을 위치, 시설, 이용 안내 등 실제 설명으로 바꿔 주세요. -->
+  </dialog>
+
+  <dialog id="sea-burial" aria-labelledby="sea-burial-title">
+    <div class="dialog-top">
+      <h2 id="sea-burial-title">해양장</h2>
+      <button class="button secondary" type="button" data-close>닫기</button>
+    </div>
+    <!-- 해양장 사진을 올린 뒤 아래 줄의 주석을 지우세요.
+    <img class="place-photo" src="sea-burial.jpg" alt="해양장 진행 장소">
+    -->
+    <p>해양장 사진과 상세 안내는 준비 중입니다.</p>
+    <!-- 위 문장을 장소, 진행 방식 등 실제 설명으로 바꿔 주세요. -->
+  </dialog>
+
+  <script>
+    const formatWon = (amount) => `${amount.toLocaleString("ko-KR")}원`;
+
+    // 보내주신 요금표의 항목명과 금액입니다.
+    const groups = [
+      {
+        title: "고인 용품",
+        items: [
+          { label: "수의", type: "choice", choices: [
+            ["일반 수의", 180000], ["대마 수의 (매장 장례 할인가)", 400000]
+          ] },
+          { label: "관", price: 150000 },
+          { label: "입관용품", price: 150000 },
+          { label: "궁중대렴 및 매장용품 일체 (매장 장례 추가)", price: 100000 }
+        ]
+      },
+      {
+        title: "봉안함·매장용 횡대 (택 1)",
+        items: [
+          { label: "봉안함·매장용 횡대", type: "choice", choices: [
+            ["실내용 유골함", 150000], ["자연장 유골함", 0], ["매장용 횡대", 150000]
+          ] }
+        ]
+      },
+      {
+        title: "인력 서비스",
+        items: [
+          { label: "장례지도사", price: 500000 },
+          { label: "입관지도사", price: 130000 },
+          { label: "접객관리사 (4명 기준)", price: 440000 }
+        ]
+      },
+      {
+        title: "조문 용품",
+        items: [
+          { label: "남상복 (1세트)", price: 35000, type: "quantity" },
+          { label: "여상복 (1벌)", price: 5000, type: "quantity" },
+          { label: "빈소용품", price: 80000 },
+          { label: "헌화꽃 (30송이)", price: 20000 }
+        ]
+      }
+    ];
+
+    document.querySelectorAll("[data-open]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const dialog = document.getElementById(button.dataset.open);
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+
+    document.querySelectorAll("[data-close]").forEach((button) => {
+      button.addEventListener("click", () => button.closest("dialog").close());
+    });
+
+    const controls = [];
+    const optionArea = document.getElementById("quote-options");
+    const quoteForm = document.getElementById("quote-form");
+    const lines = document.getElementById("quote-lines");
+    const total = document.getElementById("quote-total");
+    const printButton = document.getElementById("print-quote");
+
+    for (const group of groups) {
+      const fieldset = document.createElement("fieldset");
+      const legend = document.createElement("legend");
+      legend.textContent = group.title;
+      fieldset.append(legend);
+
+      for (const item of group.items) {
+        const label = document.createElement("label");
+        label.className = "row";
+        const text = document.createElement("span");
+        let control;
+
+        if (item.type === "choice") {
+          text.textContent = item.label;
+          control = document.createElement("select");
+          control.add(new Option("선택 안 함", ""));
+          item.choices.forEach(([name, price], index) => {
+            control.add(new Option(`${name} · ${formatWon(price)}`, String(index)));
+          });
+        } else {
+          text.textContent = `${item.label} · ${formatWon(item.price)}`;
+          control = document.createElement("input");
+          control.type = item.type === "quantity" ? "number" : "checkbox";
+
+          if (item.type === "quantity") {
+            control.min = "0";
+            control.max = "99";
+            control.step = "1";
+            control.defaultValue = "0";
+            control.inputMode = "numeric";
+          }
+        }
+
+        label.append(text, control);
+        fieldset.append(label);
+        controls.push({ item, control });
+      }
+
+      optionArea.append(fieldset);
+    }
+
+    function addLine(values) {
+      const row = document.createElement("tr");
+      for (const value of values) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      lines.append(row);
+    }
+
+    function updateQuote() {
+      let sum = 0;
+      let selected = 0;
+      lines.replaceChildren();
+
+      for (const { item, control } of controls) {
+        let name = item.label;
+        let price = item.price;
+        let quantity = 1;
+
+        if (item.type === "choice") {
+          if (control.value === "") continue;
+          [name, price] = item.choices[Number(control.value)];
+        } else if (item.type === "quantity") {
+          quantity = control.validity.valid ? Number(control.value) : 0;
+          if (!Number.isInteger(quantity) || quantity < 1) continue;
+        } else if (!control.checked) {
+          continue;
+        }
+
+        const subtotal = price * quantity;
+        addLine([name, String(quantity), formatWon(subtotal)]);
+        sum += subtotal;
+        selected++;
+      }
+
+      if (!selected) addLine(["선택한 항목이 없습니다.", "—", "—"]);
+      total.value = formatWon(sum);
+      printButton.disabled = !selected || !quoteForm.checkValidity();
+    }
+
+    quoteForm.addEventListener("submit", (event) => event.preventDefault());
+    quoteForm.addEventListener("input", updateQuote);
+    quoteForm.addEventListener("change", updateQuote);
+    quoteForm.addEventListener("reset", () => setTimeout(updateQuote, 0));
+
+    printButton.addEventListener("click", () => {
+      if (!quoteForm.reportValidity()) return;
+      document.body.classList.add("print-quote");
+      window.print();
+    });
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("print-quote");
+    });
+
+    updateQuote();
+  </script>
+</body>
+</html>
