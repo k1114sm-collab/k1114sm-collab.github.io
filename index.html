@@ -8,20 +8,21 @@
 <title>그린휴상조 | 가입되어있는 상조도 무료 비교견적</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">본문 바로가기</a>
+<div class="stage">
 <header class="site-header"><div class="hd">
 <a class="brand" href="index.html" aria-label="그린휴상조 홈"><img src="assets/logo-greenhue.png" alt="그린휴상조 GREEN HUE" width="320" height="103"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav class="nav" id="nav" aria-label="주요 메뉴">
 <a href="products.html">상조상품</a>
-<a href="index.html#estimate">예상견적서</a>
+<a href="estimate.html" target="_blank" rel="noopener">예상견적서</a>
 <button type="button" data-open-nobinso>무빈소신청</button>
 <a href="relocation.html">개장·이장절차</a>
-<a href="index.html#columbarium">납골당</a>
-<a href="index.html#sea">해양장</a>
+<a href="columbarium.html">납골당</a>
+<a href="sea.html">해양장</a>
 </nav></div></header>
 <main id="main">
 <section class="hero" aria-label="그린휴상조 소개">
@@ -30,25 +31,27 @@
 <div class="cards">
 <article class="card"><img class="ico" src="assets/icon-estimate.png" alt="" width="155" height="150"><h2>1분 맞춤 셀프견적서 신청</h2><p class="sub">쉽고 빠르게 내게 맞는 예상 비용 확인하기</p>
 <svg class="orn" viewBox="0 0 160 14" fill="none" stroke="#b8924f" stroke-width="1" aria-hidden="true"><path d="M0 7h58M102 7h58"/><path d="M80 1c4 3 4 9 0 12-4-3-4-9 0-12zM70 7c3-4 7-4 10 0M90 7c-3-4-7-4-10 0M70 7c3 4 7 4 10 0M90 7c-3 4-7 4-10 0"/></svg>
-<a class="btn" href="index.html#estimate">셀프견적 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></article>
-<article class="card"><h2>간편 상담 신청</h2><p class="sub">온라인 접수는 준비 중이에요.<br>지금은 전화로 1:1 전문 상담원과 연결됩니다</p>
-<a class="callrow" href="tel:15518741"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span>전화 상담 1551-8741</span></a>
-<a class="btn" href="tel:15518741">상담 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></article>
+<a class="btn" href="estimate.html" target="_blank" rel="noopener" aria-label="셀프견적 신청하기 (새 창으로 열기)">셀프견적 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></article>
+<article class="card"><h2>간편 연락처 입력</h2><p class="sub">연락처를 남겨주시면 1:1 전문 상담원이<br>안내해 드립니다</p>
+<form id="lead" novalidate action="https://formspree.io/f/xaejbwda" method="post">
+<div class="field"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><label class="sr" for="phone">연락처</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="연락처 입력 (예: 010-1234-5678)" aria-describedby="lead-msg" required></div>
+<div class="consent"><input id="consent" name="consent" type="checkbox" value="동의" required><label for="consent">개인정보 수집 및 이용 동의 <span class="sr">(필수)</span></label><button type="button" data-open-privacy>내용보기</button></div>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<p class="msg" id="lead-msg" role="status" aria-live="polite"></p>
+<button class="btn" type="submit" id="lead-btn">상담 신청하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></form></article>
 <article class="card"><h2>24시간 실시간 전화문의</h2><p class="sub">언제든 정성껏 상담해 드립니다</p>
 <div class="phone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><a href="tel:15518741" aria-label="전화 1551-8741">1551-8741</a></div><span class="pill"><i></i>365일 24시간 연중무휴 상담</span>
 <a class="btn" href="tel:15518741">전화 상담 연결하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></article>
 </div></section>
-<section class="sec" id="estimate" aria-labelledby="est-t"><h2 class="t" id="est-t">예상견적서</h2><hr class="rule"><p class="lead no-print">원하는 항목을 선택하면 합계가 바로 계산돼요. 실제 비용은 상담 후 확정됩니다.</p>
-<div class="panel"><p style="margin:0 0 4px;font-weight:800;color:var(--brown)">그린휴상조 예상견적서 <span style="font-weight:400;font-size:.9rem;color:#6b5843">· 작성일 <span id="est-date"></span></span></p>
-<div id="est-list"></div>
-<div class="est-total"><span style="font-weight:800">예상 합계</span><strong id="est-total" aria-live="polite">0원</strong></div>
-<div class="acts"><button class="btn2" type="button" id="est-reset">초기화</button><button class="btn2 pri" type="button" id="est-print">인쇄 / PDF 저장</button><a class="btn2" href="tel:15518741">전화 상담 1551-8741</a></div>
-<p class="note">인쇄 창에서 대상을 “PDF로 저장”으로 고르면 PDF 파일로 저장할 수 있어요.</p></div></section>
-<section class="sec no-print" id="columbarium" style="padding-top:0"><h2 class="t">납골당</h2><hr class="rule"><div class="ph">납골당 사진과 설명은 준비 중이에요.<br>자세한 안내는 <a href="tel:15518741">1551-8741</a> 로 문의해 주세요.</div></section>
-<section class="sec no-print" id="sea" style="padding-top:0"><h2 class="t">해양장</h2><hr class="rule"><div class="ph">해양장 사진과 설명은 준비 중이에요.<br>자세한 안내는 <a href="tel:15518741">1551-8741</a> 로 문의해 주세요.</div></section>
 </main>
-<dialog id="nobinso-dlg" aria-label="무빈소 신청 금액"><div class="dlg"><button class="x" type="button" aria-label="닫기">×</button><div class="amt">89만원</div></div></dialog>
-<footer><p style="margin:0 0 6px"><strong>그린휴상조</strong> · 24시간 상담 <a href="tel:15518741">1551-8741</a></p><p style="margin:0">© 그린휴상조</p></footer>
-<script src="estimate-data.js"></script>
+</div>
+<dialog id="nobinso-dlg" aria-label="무빈소 신청 금액"><div class="dlg amt-box"><button class="x" type="button" aria-label="닫기">×</button><div class="amt">89만원</div></div></dialog>
+<dialog id="privacy-dlg" aria-labelledby="privacy-t"><div class="dlg"><button class="x" type="button" aria-label="닫기">×</button><h2 id="privacy-t">개인정보 수집·이용 안내</h2>
+<dl><dt>수집 목적</dt><dd>상담 신청 확인 및 전화 상담 연락</dd>
+<dt>수집 항목</dt><dd>연락처(전화번호) — 필수</dd>
+<dt>전달 방식</dt><dd>입력하신 내용은 폼 접수 서비스(Formspree)를 통해 그린휴상조 담당자에게 전달됩니다.</dd>
+<!-- 운영자 확인 필요: 개인정보 보유·이용 기간 및 파기 방법 문구를 여기에 추가하세요 (배포 안내서 참고) -->
+<dt>동의 거부</dt><dd>동의를 거부할 수 있으며, 이 경우 온라인 신청은 어렵습니다. 전화 <a href="tel:15518741">1551-8741</a> 로 바로 상담하실 수 있어요.</dd></dl></div></dialog>
 <script src="site.js"></script>
+<script src="home.js"></script>
 </body></html>
