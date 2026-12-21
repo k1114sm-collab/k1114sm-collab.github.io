@@ -1,307 +1,194 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>그린휴상조 | 투명하고 정직한 맞춤 상조 서비스</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>그린휴상조 | 투명하고 정직한 맞춤 상조·장지 안내</title>
+  <meta name="description" content="투명하고 정직한 그린휴상조. 상조상품, 무빈소장례, 납골당·해양장 지역별 안내 및 24시간 무료 상담." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --primary: #1f5f46;       /* 그린휴 메인 딥그린 */
+      --primary-light: #e8f3ee; /* 밝은 그린 배경 */
+      --accent: #2c7a5b;
+      --text-dark: #222222;
+      --text-gray: #666666;
+      --border: #e2e6e4;
+      --bg-light: #f8faf9;
+      --white: #ffffff;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      --radius: 12px;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Noto Sans KR', sans-serif;
     }
 
     body {
-      background-color: #faf6f0;
-      color: #333;
-      line-height: 1.5;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.6;
     }
 
-    /* 상단 헤더 & 네비게이션 */
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 상단 헤더 */
     header {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
-      height: 76px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 6%;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
       z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .logo {
       display: flex;
       align-items: center;
-      cursor: pointer;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
     }
+
     .logo img {
-      height: 46px;
+      height: 36px;
       width: auto;
       display: block;
     }
 
-    nav ul {
+    nav.gnb {
       display: flex;
-      list-style: none;
-      gap: 24px;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
     }
-    nav a {
-      text-decoration: none;
-      color: #3a2e25;
+
+    nav.gnb button,
+    nav.gnb a {
+      background: none;
+      border: none;
+      font-family: inherit;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 500;
+      color: var(--text-dark);
       cursor: pointer;
-      padding: 8px 6px;
+      padding: 6px 2px;
       transition: color 0.2s;
     }
-    nav a:hover {
-      color: #d97706;
+
+    nav.gnb button:hover,
+    nav.gnb a:hover {
+      color: var(--primary);
+      font-weight: 700;
     }
 
-    /* 메인 히어로 섹션 */
-    .hero {
-      margin-top: 76px;
-      min-height: calc(100vh - 76px);
-      background: linear-gradient(to right, rgba(250, 243, 232, 0.92) 32%, rgba(250, 243, 232, 0.2) 65%),
-                  url('main-hero.jpg') no-repeat center center / cover;
+    .header-call {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 90px 8% 50px;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
     }
 
-    .hero-text {
-      max-width: 560px;
-    }
-    .hero-text h1 {
-      font-size: 46px;
-      font-weight: 900;
-      color: #3b2a1a;
-      line-height: 1.25;
-      letter-spacing: -1px;
-    }
-    .hero-text h1 span {
-      color: #a1521a;
-    }
-    .hero-text p {
-      margin-top: 16px;
-      font-size: 19px;
-      font-weight: 500;
-      color: #4a3a2a;
+    .header-call span {
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.9;
     }
 
-    /* 하단 3개 카드 */
-    .card-container {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 60px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid #e6d6be;
-      border-radius: 16px;
-      padding: 26px 22px;
+    /* 서브 비주얼 배너 */
+    .hero-sub {
+      background: linear-gradient(135deg, #1b4d3e 0%, #2d6a54 100%);
+      color: var(--white);
+      padding: 56px 20px;
       text-align: center;
-      box-shadow: 0 10px 28px rgba(74, 52, 28, 0.1);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
 
-    .card h3 {
-      font-size: 20px;
-      font-weight: 900;
-      color: #3b2a1a;
-      margin-bottom: 6px;
-    }
-    .card p {
-      font-size: 13.5px;
-      color: #66584b;
-      margin-bottom: 16px;
+    .hero-sub .eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
     }
 
-    .card-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d9cbb8;
-      border-radius: 8px;
-      font-size: 14px;
-      margin-bottom: 8px;
+    .hero-sub h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
-    .checkbox-wrap {
+
+    .hero-sub p {
+      font-size: 16px;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto 26px;
+    }
+
+    .hero-actions {
       display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      font-size: 12px;
-      color: #666;
-      margin-bottom: 14px;
-    }
-
-    .phone-num {
-      font-size: 32px;
-      font-weight: 900;
-      color: #c26515;
-      margin: 6px 0;
-    }
-    .badge {
-      display: inline-block;
-      background: #eef4ea;
-      color: #4f6b3e;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 16px;
-    }
-
-    .btn-orange {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-    .btn-orange:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    /* 공통 모달(새 창) 스타일 */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.58);
-      z-index: 999;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .modal-window {
-      background: #fff;
-      width: 100%;
-      max-width: 720px;
-      max-height: 88vh;
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
-      animation: popIn 0.2s ease;
-    }
-    .modal-window.wide {
-      max-width: 920px;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .modal-header {
-      background: #5c4028;
-      color: #fff;
-      padding: 18px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-header h2 {
-      font-size: 20px;
-      font-weight: 700;
-    }
-    .modal-close {
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 26px;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .modal-body {
-      padding: 24px;
-      overflow-y: auto;
-    }
-
-    /* 정보창 스타일 */
-    .info-box {
-      background: #faf6f0;
-      border-left: 4px solid #d97706;
-      padding: 14px 18px;
-      margin-bottom: 14px;
-      border-radius: 6px;
-    }
-    .info-box h4 {
-      color: #5c4028;
-      margin-bottom: 6px;
-      font-size: 16px;
-    }
-
-    /* 견적서창 스타일 */
-    .form-group {
-      margin-bottom: 16px;
-    }
-    .form-group label {
-      display: block;
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 6px;
-      color: #3b2a1a;
-    }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1c4b2;
+      padding: 12px 24px;
       border-radius: 8px;
-      font-size: 14px;
-    }
-    .estimate-result {
-      background: #fff7ed;
-      border: 1.5px solid #fdba74;
-      border-radius: 10px;
-      padding: 16px;
-      margin: 18px 0;
-      text-align: right;
-    }
-    .estimate-result strong {
-      font-size: 24px;
-      color: #c2410c;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
     }
 
-    /* 사진 갤러리창 (납골당 / 해양장) 스타일 */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+    .btn-white {
+      background: var(--white);
+      color: var(--primary);
     }
-    .photo-card {
-      border: 1px solid #e5d8c5;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
+
+    .btn-white:hover {
+      background: var(--primary-light);
     }
-    .photo-card img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      background: #eee
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255
