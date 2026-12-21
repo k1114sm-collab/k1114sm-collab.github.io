@@ -15,10 +15,10 @@
   <!-- 네이버 서치어드바이저 소유확인 (발급받은 코드로 교체하세요) -->
   <meta name="naver-site-verification" content="YOUR_NAVER_VERIFICATION_CODE" />
 
-  <!-- 파비콘 (저장소에 있는 그린휴로고.png 연결) -->
+  <!-- 파비콘 -->
   <link rel="icon" type="image/png" href="https://k1114sm-collab.github.io/그린휴로고.png" />
 
-  <!-- 오픈그래프 (카카오톡/네이버/SNS 공유 시 미리보기) -->
+  <!-- 오픈그래프 -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="그린휴상조" />
   <meta property="og:title" content="그린휴상조 | 투명하고 정직한 맞춤 상조 서비스" />
@@ -36,7 +36,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      overflow: hidden; /* 스크롤 완전 제거 */
+      overflow: hidden;
       background-color: #f7f3eb;
       font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
     }
@@ -50,7 +50,6 @@
       justify-content: center;
     }
 
-    /* 16:9 비율 유지하며 화면 중앙에 딱 맞게 배치 */
     .hero-stage {
       position: relative;
       width: 100%;
@@ -58,7 +57,6 @@
       aspect-ratio: 16 / 9;
     }
 
-    /* 메인 이미지 (절대 경로 + img 태그로 깨짐 방지) */
     .hero-img {
       width: 100%;
       height: 100%;
@@ -87,14 +85,9 @@
     .nav-sea { top: 4%; left: 82.5%; width: 5%; height: 6%; }
 
     /* 1. 왼쪽 카드: 셀프견적 신청하기 버튼 */
-    .btn-self-estimate {
-      bottom: 8%;
-      left: 10%;
-      width: 24%;
-      height: 7.5%;
-    }
+    .btn-self-estimate { bottom: 8%; left: 10%; width: 24%; height: 7.5%; }
 
-    /* 2. 가운데 카드: 간편 연락처 입력 (Formspree 연동) */
+    /* 2. 가운데 카드: 간편 연락처 입력 */
     .input-phone {
       position: absolute;
       bottom: 24%;
@@ -109,9 +102,7 @@
       outline: none;
     }
 
-    .input-phone::placeholder {
-      color: transparent;
-    }
+    .input-phone::placeholder { color: transparent; }
 
     .check-privacy {
       position: absolute;
@@ -124,70 +115,157 @@
       opacity: 0.9;
     }
 
-    .btn-consult-submit {
-      bottom: 8%;
-      left: 38%;
-      width: 24%;
-      height: 7.5%;
-    }
+    .btn-consult-submit { bottom: 8%; left: 38%; width: 24%; height: 7.5%; }
 
     /* 3. 오른쪽 카드: 24시간 전화 상담 연결하기 버튼 */
-    .btn-call {
-      bottom: 8%;
-      left: 66%;
-      width: 24%;
-      height: 7.5%;
-    }
+    .btn-call { bottom: 8%; left: 66%; width: 24%; height: 7.5%; }
 
-    /* 셀프견적 모달창 */
+    /* ===== 공통 모달창 ===== */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.58);
       z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-backdrop.active {
-      display: flex;
-    }
+    .modal-backdrop.active { display: flex; }
 
     .modal-box {
       background: #ffffff;
       border-radius: 16px;
       width: 100%;
-      max-width: 440px;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
       padding: 28px 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
       position: relative;
     }
 
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      background: none;
-      border: none;
-      font-size: 22px;
-      cursor: pointer;
-      color: #666;
+    .modal-box.wide {
+      max-width: 820px;
     }
 
-    .modal-box h2 {
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #f2efe9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: #444;
+    }
+
+    .modal-close:hover { background: #e6dfd2; }
+
+    .modal-box h2 {
+      font-size: 21px;
       color: #2f3e2e;
       margin-bottom: 6px;
     }
 
-    .modal-box p {
+    .modal-sub {
       font-size: 13px;
       color: #666;
       margin-bottom: 18px;
+      line-height: 1.5;
     }
 
+    /* 정보 카드 / 리스트 스타일 */
+    .info-section {
+      background: #f9f6f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #333;
+    }
+
+    .info-section h3 {
+      font-size: 15px;
+      color: #2f3e2e;
+      margin-bottom: 6px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .product-card {
+      border: 1px solid #e2ddd2;
+      border-radius: 12px;
+      padding: 16px;
+      background: #fcfaf6;
+    }
+
+    .product-card h3 {
+      font-size: 16px;
+      color: #2f3e2e;
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e67e22;
+      margin-bottom: 10px;
+    }
+
+    .product-card ul {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.7;
+    }
+
+    /* 절차 단계 */
+    .step-list {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .step-list li {
+      counter-increment: step;
+      position: relative;
+      padding: 10px 12px 10px 44px;
+      background: #f9f6f0;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .step-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 12px;
+      top: 11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #2f3e2e;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 폼 & 견적서 칸 */
     .form-group {
       margin-bottom: 14px;
     }
@@ -201,12 +279,41 @@
     }
 
     .form-group input,
-    .form-group select {
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #ddd;
       border-radius: 8px;
       font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .estimate-result {
+      background: #f0f5ee;
+      border: 1px solid #c9d9c4;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .estimate-result span {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2f3e2e;
+    }
+
+    .estimate-result strong {
+      font-size: 20px;
+      color: #e67e22;
     }
 
     .submit-btn {
@@ -220,6 +327,70 @@
       font-weight: 700;
       cursor: pointer;
       margin-top: 6px;
+    }
+
+    .call-btn-inline {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 18px;
+      background: #2f3e2e;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ===== 사진 갤러리 (납골당 / 해양장) ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .gallery-card {
+      border: 1px solid #e5dfd3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #efeae0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #888;
+      font-size: 13px;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 12px;
+    }
+
+    .gallery-caption h4 {
+      font-size: 14px;
+      color: #2f3e2e;
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption p {
+      font-size: 12.5px;
+      color: #555;
+      line-height: 1.5;
     }
 
     /* 알림 토스트 */
@@ -238,9 +409,7 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
-    .toast.show {
-      display: block;
-    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
@@ -254,130 +423,10 @@
       />
 
       <!-- 상단 메뉴 클릭 영역 -->
-      <a href="tel:1551-8741" class="overlay nav-about" aria-label="회사소개 전화 문의"></a>
-      <button type="button" class="overlay nav-products" onclick="openModal()" aria-label="상조상품"></button>
-      <button type="button" class="overlay nav-estimate" onclick="openModal()" aria-label="예상견적서"></button>
-      <button type="button" class="overlay nav-mubinso" onclick="openModal()" aria-label="무빈소신청"></button>
-      <button type="button" class="overlay nav-grave" onclick="openModal()" aria-label="개장 이장절차"></button>
-      <button type="button" class="overlay nav-columbarium" onclick="openModal()" aria-label="납골당"></button>
-      <button type="button" class="overlay nav-sea" onclick="openModal()" aria-label="해양장"></button>
-
-      <!-- 왼쪽 카드: 1분 맞춤 셀프견적서 신청 버튼 -->
-      <button type="button" class="overlay btn-self-estimate" onclick="openModal()" aria-label="셀프견적 신청하기"></button>
-
-      <!-- 가운데 카드: 간편 연락처 입력 (Formspree 연동) -->
-      <form id="quickForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <input type="hidden" name="form_type" value="간편 연락처 상담 신청" />
-        <input
-          type="tel"
-          id="quickPhone"
-          name="phone"
-          class="input-phone"
-          placeholder="010-1234-5678"
-          aria-label="연락처 입력"
-          required
-        />
-        <input
-          type="checkbox"
-          id="quickPrivacy"
-          name="privacy_agree"
-          class="check-privacy"
-          aria-label="개인정보 수집 및 이용 동의"
-          required
-        />
-        <button type="submit" class="overlay btn-consult-submit" aria-label="상담 신청하기"></button>
-      </form>
-
-      <!-- 오른쪽 카드: 24시간 전화 상담 연결하기 -->
-      <a href="tel:1551-8741" class="overlay btn-call" aria-label="전화 상담 연결하기 1551-8741"></a>
-    </div>
-  </main>
-
-  <!-- 1분 맞춤 셀프견적서 모달 (Formspree 연동) -->
-  <div id="estimateModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-    <div class="modal-box">
-      <button type="button" class="modal-close" onclick="closeModal()" aria-label="닫기">&times;</button>
-      <h2>1분 맞춤 셀프견적서 신청</h2>
-      <p>간단한 정보만 입력하시면 전문 상담원이 맞춤 비교견적을 안내해 드립니다.</p>
-
-      <form id="modalForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <input type="hidden" name="form_type" value="1분 맞춤 셀프견적서 신청" />
-        <div class="form-group">
-          <label for="mName">성함</label>
-          <input type="text" id="mName" name="name" placeholder="예: 홍길동" required />
-        </div>
-        <div class="form-group">
-          <label for="mPhone">연락처</label>
-          <input type="tel" id="mPhone" name="phone" placeholder="예: 010-1234-5678" required />
-        </div>
-        <div class="form-group">
-          <label for="mType">관심 서비스</label>
-          <select id="mType" name="service_type">
-            <option value="기존 상조 비교견적">기존 상조 무료 비교견적</option>
-            <option value="후불제 상조상품">그린휴 맞춤 상조상품</option>
-            <option value="무빈소 장례">무빈소 장례 신청</option>
-            <option value="개장/이장">개장·이장 절차 상담</option>
-            <option value="납골당/해양장">납골당·해양장 안내</option>
-          </select>
-        </div>
-        <button type="submit" class="submit-btn">무료 견적서 신청하기</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="toast">신청이 완료되었습니다. 곧 연락드리겠습니다.</div>
-
-  <script>
-    // Formspree 엔드포인트 (YOUR_FORM_ID 부분만 실제 발급받은 ID로 교체하세요)
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
-
-    function openModal() {
-      document.getElementById('estimateModal').classList.add('active');
-    }
-
-    function closeModal() {
-      document.getElementById('estimateModal').classList.remove('active');
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3500);
-    }
-
-    async function handleFormSubmit(event, formElement) {
-      event.preventDefault();
-      if (FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
-        showToast('Formspree ID(YOUR_FORM_ID)를 코드에 입력해주세요.');
-        return;
-      }
-      try {
-        const formData = new FormData(formElement);
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-          formElement.reset();
-          closeModal();
-          showToast('상담 신청이 정상 접수되었습니다. 감사합니다!');
-        } else {
-          showToast('전송에 실패했습니다. 1551-8741로 문의해주세요.');
-        }
-      } catch (err) {
-        showToast('네트워크 오류가 발생했습니다. 1551-8741로 문의해주세요.');
-      }
-    }
-
-    document.getElementById('quickForm').addEventListener('submit', function(e) {
-      handleFormSubmit(e, this);
-    });
-
-    document.getElementById('modalForm').addEventListener('submit', function(e) {
-      handleFormSubmit(e, this);
-    });
-  </script>
-</body>
-</html>
+      <button type="button" class="overlay nav-about" onclick="openModal('aboutModal')" aria-label="회사소개"></button>
+      <button type="button" class="overlay nav-products" onclick="openModal('productsModal')" aria-label="상조상품"></button>
+      <button type="button" class="overlay nav-estimate" onclick="openModal('estimateModal')" aria-label="예상견적서"></button>
+      <button type="button" class="overlay nav-mubinso" onclick="openModal('mubinsoModal')" aria-label="무빈소신청"></button>
+      <button type="button" class="overlay nav-grave" onclick="openModal('graveModal')" aria-label="개장 이장절차"></button>
+      <button type="button" class="overlay nav-columbarium" onclick="openModal('columbariumModal')" aria-label="납골당"></button>
+      <button type="button" class
