@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="estimate-wizard.css?v=20261223">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -18,19 +19,16 @@
 <nav class="nav" id="nav" aria-label="주요 메뉴">
 <a href="products.html">상조상품</a>
 <a href="estimate.html" target="_blank" rel="noopener">예상견적서</a>
-<button type="button" data-open-nobinso>무빈소신청</button>
+<a href="nobinso.html">무빈소신청</a>
 <a href="relocation.html">개장·이장절차</a>
 <a href="columbarium.html">납골당</a>
 <a href="sea.html">해양장</a>
 </nav></div></header>
-<main id="main"><section class="sec" id="estimate" aria-labelledby="est-t"><h1 class="t" id="est-t" style="margin:0 0 6px;font-family:'Noto Serif KR',serif;font-size:clamp(26px,3vw,38px);color:var(--brown)">예상견적서</h1><hr class="rule"><p class="lead no-print">원하는 항목을 눌러 선택하면 합계가 바로 계산돼요. 실제 비용은 상담 후 확정됩니다.</p>
-<div class="panel"><p style="margin:0 0 4px;font-weight:800;color:var(--brown)">그린휴상조 예상견적서 <span style="font-weight:400;font-size:.9rem;color:#6b5843">· 작성일 <span id="est-date"></span></span></p>
-<div id="est-list"></div>
-<div class="est-total"><span style="font-weight:800">예상 합계</span><strong id="est-total" aria-live="polite">0원</strong></div>
-<div class="acts"><button class="btn2" type="button" id="est-reset">초기화</button><button class="btn2 pri" type="button" id="est-print">인쇄 / PDF 저장</button><a class="btn2" href="tel:15518741">전화 상담 1551-8741</a><a class="btn2" href="index.html">메인으로</a></div>
-<p class="note">인쇄 창에서 대상을 “PDF로 저장”으로 고르면 PDF 파일로 저장할 수 있어요.</p></div></section></main>
-<dialog id="nobinso-dlg" aria-label="무빈소 신청 금액"><div class="dlg"><button class="x" type="button" aria-label="닫기">×</button><div class="amt">89만원</div></div></dialog>
-<footer><p style="margin:0 0 6px"><strong>그린휴상조</strong> · 24시간 상담 <a href="tel:15518741">1551-8741</a></p><p style="margin:0">© 그린휴상조</p></footer>
-<script src="estimate-data.js"></script>
-<script src="site.js"></script>
+<main id="main" class="wizard-main">
+<section class="wizard" aria-labelledby="wizard-title">
+<div class="wizard-head"><h1 id="wizard-title">그린휴 셀프견적</h1><p>나에게 맞는 장례를 한 단계씩 준비해 보세요.</p><div class="progress-text"><strong id="step-name"></strong><span id="step-number"></span></div><div class="track" role="progressbar" aria-label="견적 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div></div>
+<div id="wizard-body"></div><div id="wizard-footer"></div>
+</section></main>
+<footer><p><strong>그린휴상조</strong> · 24시간 상담 <a href="tel:15518741">1551-8741</a></p></footer>
+<script src="estimate-data.js?v=20261223"></script><script src="estimate-wizard.js?v=20261223"></script><script src="site.js"></script>
 </body></html>
