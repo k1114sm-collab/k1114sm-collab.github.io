@@ -73,19 +73,19 @@ async function download(){
  const button=$('download');button.disabled=true;button.textContent='PDF 준비 중…';
  try{await document.fonts.ready;const r=calculate(state),pages=[],W=1240,H=1754;
  let c,ctx,y;
- function text(s,x,yy,size=25,color='#102b43',bold=false,align='left'){ctx.font=(bold?'700 ':'400 ')+size+'px "Noto Sans KR",sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,yy);}
+ function text(s,x,yy,size=25,color='#153e2e',bold=false,align='left'){ctx.font=(bold?'700 ':'400 ')+size+'px "Noto Sans KR",sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,yy);}
  function start(first){
- c=document.createElement('canvas');c.width=W;c.height=H;ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.fillStyle='#082b49';ctx.fillRect(0,0,W,12);
- text('그린휴상조 · 예상견적서',76,92,40,'#082b49',true);text(new Date().toLocaleDateString('ko-KR'),W-76,92,23,'#526271',false,'right');y=140;
- if(first){ctx.fillStyle='#082b49';ctx.fillRect(76,y,W-152,190);text('예상 견적',W/2,y+46,29,'#fff',true,'center');text(money(r.total),W/2,y+106,49,'#e5bf50',true,'center');text('예상견적 이오니 참고만 부탁드립니다.',W/2,y+155,25,'#fff',false,'center');y+=234;}
- text('내 견적 구성 보기',76,y+30,34,'#082b49',true);y+=65;
+ c=document.createElement('canvas');c.width=W;c.height=H;ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.fillStyle='#214936';ctx.fillRect(0,0,W,12);
+ text('그린휴상조 · 예상견적서',76,92,40,'#214936',true);text(new Date().toLocaleDateString('ko-KR'),W-76,92,23,'#526356',false,'right');y=140;
+ if(first){ctx.fillStyle='#214936';ctx.fillRect(76,y,W-152,190);text('예상 견적',W/2,y+46,29,'#fff',true,'center');text(money(r.total),W/2,y+106,49,'#e8c77b',true,'center');text('예상견적 이오니 참고만 부탁드립니다.',W/2,y+155,25,'#fff',false,'center');y+=234;}
+ text('내 견적 구성 보기',76,y+30,34,'#214936',true);y+=65;
  }
- function finish(){text('그린휴상조  |  24시간 전화 상담 1551-8741',76,H-55,22,'#53616d');text(String(pages.length+1),W-76,H-55,22,'#53616d',false,'right');pages.push(c.toDataURL('image/jpeg',.93));}
+ function finish(){text('그린휴상조  |  24시간 전화 상담 1551-8741',76,H-55,22,'#526356');text(String(pages.length+1),W-76,H-55,22,'#526356',false,'right');pages.push(c.toDataURL('image/jpeg',.93));}
  function ensure(h){if(y+h>H-110){finish();start(false);}}
  function wrap(s,max,size){ctx.font='400 '+size+'px "Noto Sans KR",sans-serif';let out=[],line='';for(const ch of s){if(ctx.measureText(line+ch).width>max&&line){out.push(line);line=ch;}else line+=ch;}if(line)out.push(line);return out;}
  start(true);
- for(const a of r.rows){const lines=wrap(a.detail,720,22),height=56+lines.length*28;ensure(height);text(a.name,76,y+25,28,'#082b49',true);text(money(a.amount),W-76,y+25,27,'#102b43',true,'right');lines.forEach((line,i)=>text(line,76,y+55+i*28,22,'#53616d'));y+=height;ctx.strokeStyle='#dde4ea';ctx.beginPath();ctx.moveTo(76,y);ctx.lineTo(W-76,y);ctx.stroke();y+=8;}
- ensure(390);ctx.fillStyle='#082b49';ctx.fillRect(76,y,W-152,57);text('비고 및 안내사항',96,y+39,28,'#fff',true);y+=82;text('<'+notesTitle+'>',76,y+23,26,'#95712a',true);y+=40;
+ for(const a of r.rows){const lines=wrap(a.detail,720,22),height=56+lines.length*28;ensure(height);text(a.name,76,y+25,28,'#214936',true);text(money(a.amount),W-76,y+25,27,'#153e2e',true,'right');lines.forEach((line,i)=>text(line,76,y+55+i*28,22,'#526356'));y+=height;ctx.strokeStyle='#d6e1d8';ctx.beginPath();ctx.moveTo(76,y);ctx.lineTo(W-76,y);ctx.stroke();y+=8;}
+ ensure(390);ctx.fillStyle='#214936';ctx.fillRect(76,y,W-152,57);text('비고 및 안내사항',96,y+39,28,'#fff',true);y+=82;text('<'+notesTitle+'>',76,y+23,26,'#94712c',true);y+=40;
  for(const p of [notesItems,notesRates,'※ 예상견적 안내',notesFinal]){for(const l of wrap(p,W-152,24)){text(l,76,y+23,24);y+=34;}y+=10;}
  finish();const pdf=makePdf(pages,W,H);const url=URL.createObjectURL(pdf),a=document.createElement('a');a.href=url;a.download='그린휴상조_예상견적서.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
  }catch(err){console.error(err);alert('PDF 다운로드를 완료하지 못했습니다. 인쇄 화면에서 PDF로 저장할 수 있습니다.');window.print();}finally{button.disabled=false;button.textContent='견적서 PDF 다운로드';}
