@@ -17,7 +17,7 @@ function calculate(s){
  if(s.body==='yes'&&(Number(s.height)>182||Number(s.weight)>80))add('특수 규격 용품','관 · 수의 규격 조정',P.size);
  else if(s.body==='no')add('특수 규격 용품',undecided,0);
  if(burial)add('매장용 횡대','오동 횡대',P.board);
- else add('유골함',s.place==='own'?'가족 직접 준비':s.place==='natural'?(s.wood==='basic'?'목함':s.wood==='premium'?'최고급 목함':undecided):s.place==='indoor'?'실내용 유골함':undecided,s.place==='own'?0:s.place==='natural'&&s.wood==='basic'?P.wood:P.urn);
+ else add('유골함',s.place==='own'?'가족 직접 준비':s.place==='natural'?(s.wood==='basic'?'목함':s.wood==='premium'?'최고급 목함':undecided):s.place==='family'?(s.wood==='basic'?'가족선영 · 목함':s.wood==='urn'?'가족선영 · 유골함':'가족선영 · '+undecided):s.place==='indoor'?'실내용 유골함':undecided,s.place==='own'?0:['natural','family'].includes(s.place)&&s.wood==='basic'?P.wood:P.urn);
  add('빈소용품','위패 · 향 · 부의록 등',P.altar);
  add('헌화꽃','30송이',P.flower);
  add('남상복',s.male==='yes'?qty(s.maleCount)+'벌 · 셔츠·타이 포함':'미사용',s.male==='yes'?qty(s.maleCount)*P.male:0);
