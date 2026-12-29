@@ -1,5 +1,22 @@
 (function(){
   var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  // 모든 페이지의 공통 상단 메뉴.
+  if(nav){
+    var path=location.pathname.split('/').pop()||'index.html';
+    if(path==='columbarium.html'||path==='sea.html')path='destination.html';
+    var itemsNav=[['estimate.html','셀프견적서'],['products.html','상조품목'],['destination.html','2차장지'],['nobinso.html','무빈소신청'],['relocation.html','개장·이장절차'],['tel:15518741','24시간 전화상담 1551-8741']];
+    nav.replaceChildren();
+    itemsNav.forEach(function(item){
+      var a=document.createElement('a');a.href=item[0];a.textContent=item[1];
+      if(item[0]==='estimate.html'&&path!=='estimate.html'){a.target='_blank';a.rel='noopener';}
+      if(item[0]===path)a.setAttribute('aria-current','page');
+      if(item[0].startsWith('tel:'))a.className='gh-nav-call';
+      nav.appendChild(a);
+    });
+    var style=document.createElement('style');
+    style.textContent='#nav .gh-nav-call{color:#765118;font-weight:800;white-space:nowrap}#nav a{white-space:nowrap}@media(min-width:1100px){.site-header .hd{padding-inline:4%;gap:18px}.site-header #nav{gap:clamp(12px,1.45vw,25px)}.site-header #nav a{font-size:clamp(14px,1.1vw,19px)}}@media(min-width:1000px) and (min-height:620px){body.home .site-header .hd{padding-inline:4%;gap:1.4cqw}body.home .site-header #nav{gap:1.7cqw}body.home .site-header #nav a{font-size:max(11px,1.15cqw)}}';
+    document.head.appendChild(style);
+  }
   if(btn&&nav){
     btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
     nav.addEventListener('click',function(e){if(e.target.closest('a,button')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
