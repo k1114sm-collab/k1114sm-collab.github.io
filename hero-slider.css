@@ -1,0 +1,27 @@
+/* Two fixed-size slides; consultation cards remain outside the moving area. */
+.gh-slider{position:relative;display:grid;order:1;isolation:isolate;background:#fbf6ea;overflow:hidden;min-width:0}
+.gh-slide{grid-area:1/1;min-width:0;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility .45s}
+.gh-slide.is-active{visibility:visible;opacity:1;z-index:1}
+.gh-slide-brand{justify-content:center;align-items:center;background:#f5efe3;min-height:0}
+.gh-slide-brand img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain}
+.gh-slide-brand{position:absolute;inset:0 0 36px}
+.gh-slider .gh-slide:first-child{padding-bottom:36px}
+.gh-slide-dots button{border:0;cursor:pointer;font-family:inherit}
+.gh-slide-dots{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:5px;border:1px solid #e4d5bb;border-radius:22px;background:#fffaf0e8;padding:1px 7px}
+.gh-slide-dots button{display:grid;place-items:center;background:none;color:#18354e;width:26px;height:28px;font-size:14px;font-weight:700;padding:0}
+.gh-slide-dots button[data-slide]::before{content:'';width:9px;height:9px;background:#ccbfa9;border-radius:50%}
+.gh-slide-dots button[aria-current=true]::before{background:#18354e;width:12px;height:12px}
+.gh-slide-dots button:focus-visible{outline:3px solid #b8924f;outline-offset:2px}
+@media(max-width:640px){.gh-slide-brand img{width:100%;height:auto;max-height:100%;object-fit:contain}.gh-slider{min-height:calc(min(100vw,640px)*.563 + 36px)}}
+@media(min-width:1000px) and (min-height:620px){
+ .gh-slider{position:absolute;top:0;left:0;right:0;height:29cqw;display:block}
+ .gh-slide{position:absolute;inset:0;display:block}
+ .gh-slide-brand{inset:0 0 36px;display:flex}
+ .gh-slider .hero-copy{top:8.5cqw}
+ .gh-slider .hero-art{height:100%;overflow:hidden}
+ .gh-slider .hero-art .art-d{height:100%;object-fit:cover;object-position:center top}
+ .gh-slider .gh-slide:first-child{padding:0}
+ .gh-slide-dots{bottom:5px}
+}
+@media(prefers-reduced-motion:reduce){.gh-slide{transition:none}}
+@media(max-width:999px), (max-height:619px){.home .cards{margin-top:0}}

@@ -46,7 +46,21 @@ body{background:#f5f2e9;color:#27513d}.col-page{max-width:1000px;margin:auto;pad
 .col-call{padding:9px}
 }
 </style>
-</head>
+<style>
+/* Always-visible telephone button, desktop and mobile. */
+.hd .brand{order:0;flex:0 1 auto}.hd #nav{order:1}.hd .menu-btn{order:3;flex:none}.hd>.gh-header-call{order:2;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;gap:1px;background:#e7b95e;border:1px solid #bf913b;border-radius:9px;color:#43260c;text-decoration:none;font-weight:800;line-height:1.15;text-align:center;padding:7px 13px;white-space:nowrap;min-width:140px}.hd>.gh-header-call span{font-size:clamp(12px,1.15vw,17px)}.hd>.gh-header-call strong{font-size:clamp(20px,2vw,30px);letter-spacing:-.035em;font-weight:900}.hd>.gh-header-call:hover{background:#f1c96f}.hd>.gh-header-call:focus-visible{outline:3px solid #765118;outline-offset:2px}.hd #nav a{white-space:nowrap}
+@media(min-width:1100px){.site-header .hd{padding-inline:3%;gap:12px}.site-header #nav{gap:clamp(10px,1.4vw,25px)}.site-header #nav a{font-size:clamp(14px,1.1vw,19px)}}
+@media(min-width:1000px) and (min-height:620px){body.home .site-header .hd{padding-inline:3%;gap:1.1cqw}body.home .site-header #nav{gap:1.5cqw}body.home .site-header #nav a{font-size:max(11px,1.15cqw)}body.home .hd>.gh-header-call{padding:4px 12px;min-width:12cqw}body.home .hd>.gh-header-call span{font-size:max(10px,1.12cqw)}body.home .hd>.gh-header-call strong{font-size:max(17px,1.85cqw)}}
+@media(max-width:1099px){.hd>.gh-header-call{padding:5px 9px;min-width:120px}.hd>.gh-header-call span{font-size:11px}.hd>.gh-header-call strong{font-size:19px}}
+@media(max-width:480px){.hd{gap:6px!important;padding-inline:9px!important}.hd .brand img{width:108px!important;height:auto!important;max-width:100%}.hd .brand{font-size:17px}.hd>.gh-header-call{min-width:108px;padding:5px 6px;margin-left:auto}.hd>.gh-header-call span{font-size:10px}.hd>.gh-header-call strong{font-size:17px}.hd .menu-btn{width:38px;min-width:38px;padding:3px;font-size:12px}}
+</style><style>
+.hd>.gh-header-call{background:#18354e;border-color:#18354e;color:#fff1ce;border-radius:10px}
+.hd>.gh-header-call span{color:#fff8ed}
+.hd>.gh-header-call:hover{background:#254962}
+@media(min-width:1000px) and (min-height:620px){body.home .site-header .hd{height:6.75cqw;padding-inline:2.5cqw;gap:1.3cqw}body.home .hd .brand img{height:auto;width:14.1cqw}body.home .site-header #nav{flex:1;justify-content:space-evenly;gap:.9cqw}body.home .site-header #nav a{font-size:1.55cqw;font-weight:700}body.home .hd>.gh-header-call{width:18.9cqw;padding:.55cqw .7cqw;min-height:4.65cqw}body.home .hd>.gh-header-call span{font-size:1.25cqw}body.home .hd>.gh-header-call strong{font-size:1.94cqw}.home .cards{top:29cqw}.home .card{height:18.4cqw}}
+@media(min-width:1100px){body:not(.home) .hd{max-width:1600px;padding-inline:2.5%;gap:16px}body:not(.home) .hd #nav{flex:1;justify-content:space-evenly;gap:12px}body:not(.home) .hd #nav a{font-size:clamp(14px,1.25vw,20px);font-weight:700}body:not(.home) .hd>.gh-header-call{min-width:clamp(180px,17vw,270px)}}
+@media(max-width:1099px){body:not(.home) .hd{position:relative;padding-inline:15px;gap:12px}body:not(.home) .hd .menu-btn{display:grid;place-items:center}body:not(.home) .hd #nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:30;background:#fffaf0;padding:10px 20px;flex-direction:column;align-items:stretch;gap:0}body:not(.home) .hd #nav.open{display:flex}body:not(.home) .hd #nav a{padding:10px 4px;border-bottom:1px solid #e4d7bc}body:not(.home) .hd>.gh-header-call{margin-left:auto}}
+</style></head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site-header"><div class="hd">
@@ -58,8 +72,8 @@ body{background:#f5f2e9;color:#27513d}.col-page{max-width:1000px;margin:auto;pad
 <a href="destination.html" aria-current="page">2차장지</a>
 <a href="nobinso.html">무빈소신청</a>
 <a href="relocation.html">개장·이장절차</a>
-<a class="col-nav-call" href="tel:15518741">24시간 전화상담 1551-8741</a>
-</nav></div></header>
+
+</nav><a class="gh-header-call" href="tel:15518741" aria-label="24시간 전화상담 1551-8741"><span>24시간 전화상담</span><strong>1551-8741</strong></a></div></header>
 <main id="main" class="col-page">
 <h1>납골당 · 봉안시설</h1>
 <p class="col-intro">소중한 가족을 위한 편안한 안식처</p>
@@ -74,5 +88,5 @@ body{background:#f5f2e9;color:#27513d}.col-page{max-width:1000px;margin:auto;pad
 <p class="col-note">개인단·부부단·가족단은 AI 제작 예시 이미지입니다. 실제 시설과 비용은 상담 시 확인해 드립니다.</p>
 </main>
 <footer><strong>그린휴상조</strong> · 24시간 상담 <a href="tel:15518741">1551-8741</a></footer>
-<script src="site.js?v=20261229-menu2"></script>
+<script src="site.js?v=20261230-navy"></script>
 </body></html>
